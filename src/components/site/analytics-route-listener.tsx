@@ -7,7 +7,7 @@ const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || 'G-BYJ6D14KLM'
 const GOOGLE_ADS_ID =
   process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || 'AW-18308378295'
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim()
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || 'GTM-T9NF3BKQ'
 const META_PIXEL_ID =
   process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || '1583262146501649'
 

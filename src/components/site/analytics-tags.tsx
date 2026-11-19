@@ -12,6 +12,10 @@ export const GOOGLE_ADS_ID =
 export const META_PIXEL_ID =
   process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || '1583262146501649'
 
+/** Google Tag Manager container. Overridable via env. */
+export const GTM_ID =
+  process.env.NEXT_PUBLIC_GTM_ID?.trim() || 'GTM-T9NF3BKQ'
+
 /** Inline base code for <head> — matches Meta Events Manager install instructions. */
 export function getMetaPixelHeadScript() {
   if (!META_PIXEL_ID) return ''
@@ -47,7 +51,6 @@ export function MetaPixelHead() {
   )
 }
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim()
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim()
 const LINKEDIN_PARTNER_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID?.trim()
 
