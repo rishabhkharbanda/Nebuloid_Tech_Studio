@@ -55,22 +55,40 @@ function googleTagIds() {
   return [GA_MEASUREMENT_ID, GOOGLE_ADS_ID].filter(Boolean)
 }
 
+function getGoogleTagInlineScript(ids: string[]) {
+  const configs = ids
+    .map((id) =>
+      id.startsWith('G-')
+        ? `gtag('config', '${id}', { send_page_view: true });`
+        : `gtag('config', '${id}');`,
+    )
+    .join('\n')
+
+  return `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('js', new Date());
+${configs}`
+}
+
 /**
- * Prefer GTM when configured (container health / Tag Assistant).
- * Otherwise load a single gtag.js for GA4 + Google Ads.
+ * Official Google tag snippet in <head> as real script tags.
+ * next/script and @next/third-parties queue via self.__next_s, which Tag Assistant cannot detect.
  */
-export function GoogleAnalyticsTag() {
+/* eslint-disable @next/next/next-script-for-ga -- Google requires a real gtag.js <script src> in <head> */
+export function GoogleTagHead() {
   if (GTM_ID) {
     return (
-      <>
-        <Script id="gtm-bootstrap" strategy="beforeInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      <script
+        id="gtm-bootstrap"
+        dangerouslySetInnerHTML={{
+          __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`}
-        </Script>
-      </>
+})(window,document,'script','dataLayer','${GTM_ID}');`,
+        }}
+      />
     )
   }
 
@@ -78,49 +96,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   if (ids.length === 0) return null
 
   const primaryId = ids[0]
-  const idsJson = JSON.stringify(ids)
 
   return (
     <>
-      {/* beforeInteractive puts the loader in initial HTML so Tag Assistant / Ads can detect it */}
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${primaryId}`}
-        strategy="beforeInteractive"
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${primaryId}`} />
+      <script
+        id="google-tag"
+        dangerouslySetInnerHTML={{ __html: getGoogleTagInlineScript(ids) }}
       />
-      <Script id="google-tag" strategy="beforeInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
-gtag('js', new Date());
-(function(){
-  var ids = ${idsJson};
-  var ua = navigator.userAgent || '';
-  var isBot = /Googlebot|Google-InspectionTool|AdsBot-Google|Mediapartners-Google|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|Applebot|SemrushBot|AhrefsBot|DotBot|PetalBot|bytespider/i.test(ua);
-  for (var i = 0; i < ids.length; i++) {
-    var id = ids[i];
-    if (!id) continue;
-    if (id.indexOf('AW-') === 0) {
-      if (isBot) continue;
-      gtag('config', id);
-      continue;
-    }
-    if (id.indexOf('G-') === 0) {
-      gtag('config', id, {
-        send_page_view: true,
-        anonymize_ip: false,
-        page_path: location.pathname + location.search,
-        allow_google_signals: !isBot,
-        allow_ad_personalization_signals: !isBot
-      });
-      continue;
-    }
-    gtag('config', id);
-  }
-})();`}
-      </Script>
     </>
   )
 }
+/* eslint-enable @next/next/next-script-for-ga */
 
 /** Extra marketing pixels (Meta Pixel lives in <head> via MetaPixelHead). */
 export function AnalyticsTags() {

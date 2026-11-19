@@ -21,20 +21,25 @@ declare global {
 
 /**
  * Fires GA4 + Meta Pixel page views on App Router client navigations.
- * Initial Meta PageView comes from the <head> base code — skip the first effect run.
+ * Initial hits come from the <head> snippets — skip the first effect run.
  */
 export function AnalyticsRouteListener() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const isFirstMetaPageView = useRef(true)
+  const isFirstPageView = useRef(true)
 
   useEffect(() => {
+    if (isFirstPageView.current) {
+      isFirstPageView.current = false
+      return
+    }
+
     const pagePath = `${pathname}${searchParams?.toString() ? `?${searchParams}` : ''}`
 
     // When GTM owns tags, rely on its History Change / pageview triggers.
     if (!GTM_ID && GA_MEASUREMENT_ID && typeof window.gtag === 'function') {
-      window.gtag('config', GA_MEASUREMENT_ID, {
-        send_page_view: true,
+      window.gtag('event', 'page_view', {
+        send_to: GA_MEASUREMENT_ID,
         page_path: pagePath,
         page_location: window.location.href,
         page_title: document.title,
@@ -48,12 +53,7 @@ export function AnalyticsRouteListener() {
     }
 
     if (META_PIXEL_ID && typeof window.fbq === 'function') {
-      if (isFirstMetaPageView.current) {
-        // Initial PageView is already fired by the <head> base code.
-        isFirstMetaPageView.current = false
-      } else {
-        window.fbq('track', 'PageView')
-      }
+      window.fbq('track', 'PageView')
     }
   }, [pathname, searchParams])
 
