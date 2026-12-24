@@ -77,6 +77,9 @@ export default async function InsightsIndexPage({ searchParams }: PageProps) {
           }
         })}
       />
+      <div className="content-grid px-6 pb-10 lg:px-16">
+        <Link href="/tools" className="inline-block py-3 text-lg font-semibold underline underline-offset-4">Free event calculators and planning worksheets ↗</Link>
+      </div>
       <nav aria-label="Blog archive" className="content-grid px-6 pb-24 lg:px-16">
         <h2 className="mb-6 text-3xl font-semibold">Browse all articles by topic</h2>
         <div className="grid items-start gap-x-10 sm:grid-cols-2 lg:grid-cols-3">

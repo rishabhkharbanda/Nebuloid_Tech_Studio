@@ -1,3 +1,4 @@
+import { planners } from '@/lib/event-planners'
 import { articleGuide, canonicalArticlePath, searchSnippet } from '@/lib/blog-search'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -69,6 +70,13 @@ export default async function InsightPage({ params }: PageProps) {
     getDefaultBlogImageUrl(),
   ])
   const guide = articleGuide(slug)
+  const tool = planners.find(item => item.article === '/insights/' + slug) ??
+    ({
+      'interactive-exhibition-technology-trends-in-2026': planners[4],
+      'visitor-analytics': planners[2],
+      'smart-event-check-in-systems-how-technology-is-improving-guest-registration': planners[3],
+      'ai-photo-booth-case-study': planners[5],
+    } as Record<string, typeof planners[number]>)[slug]
   const published = post.datePublished || parseBlogDate(post.date)
   const modified = post.dateModified || published
   const articleUrl = absoluteUrl(canonicalArticlePath(slug, post.canonicalPath))
@@ -205,6 +213,13 @@ export default async function InsightPage({ params }: PageProps) {
                     See the BharatTex pavilion and installation photos
                   </Link>
                 </section>
+              )}
+              {tool && (
+                <Link href={'/tools/' + tool.slug} className="mt-8 block rounded-2xl border border-current/25 p-6 hover:border-[#d4af37]">
+                  <span className="text-xs font-medium uppercase tracking-widest">Free planning tool</span>
+                  <span className="mt-2 block text-xl font-semibold">{tool.title} ↗</span>
+                  <span className="mt-2 block">{tool.intro}</span>
+                </Link>
               )}
               {guide && (
                 <section className="mt-10 rounded-2xl border border-current/20 p-6">
