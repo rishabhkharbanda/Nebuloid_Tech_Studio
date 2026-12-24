@@ -1,10 +1,11 @@
 'use client'
 
-import { useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
-import { StretchLink } from '@/components/site/stretch-link'
+import Image from 'next/image'
+import Link from 'next/link'
 
-const PAGE_SIZE = 10
+const PAGE_SIZE = 12
 
 export type InsightsListItem = {
   slug: string
@@ -15,6 +16,23 @@ export type InsightsListItem = {
   readTime: string
   image?: string
   imageAlt?: string
+}
+
+function Cover({ post, eager }: { post: InsightsListItem; eager: boolean }) {
+  const [failed, setFailed] = useState(false)
+  const src = !failed && post.image ? post.image : '/assets/site-content/blog-default.jpg'
+  return (
+    <Image
+      src={src}
+      alt={failed ? '' : post.imageAlt ?? ''}
+      fill
+      unoptimized={!src.startsWith('/')}
+      loading={eager ? 'eager' : 'lazy'}
+      sizes="(min-width: 1568px) 464px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+      className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+      onError={() => setFailed(true)}
+    />
+  )
 }
 
 export function InsightsListing({
@@ -54,16 +72,11 @@ export function InsightsListing({
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const currentPage = Math.min(page, totalPages)
 
-  useEffect(() => {
-    setPage(1)
-  }, [safeCategory, deferredQuery])
-
   const pagePosts = useMemo(() => {
     const start = (currentPage - 1) * PAGE_SIZE
     return filtered.slice(start, start + PAGE_SIZE)
   }, [filtered, currentPage])
 
-  const [featured, ...rest] = pagePosts
   const rangeStart = filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1
   const rangeEnd = Math.min(currentPage * PAGE_SIZE, filtered.length)
 
@@ -73,38 +86,38 @@ export function InsightsListing({
   }
 
   return (
-    <div className="section-padding pb-32">
-      <div className="content-grid">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#d4af37]">
-          Blogs
-        </p>
-        <h1 className="mt-4 max-w-4xl text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-0.03em]">
-          Thinking on events, experience, and creative technology.
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#F1E9DB]/65">
-          Perspectives on event branding, guest journeys, AI experiences, and the craft of
-          designing memorable corporate events.
-        </p>
-
-        <div className="mt-12 flex flex-col gap-6 border-y border-white/10 py-6 lg:flex-row lg:items-center lg:justify-between">
-          <label className="relative block w-full max-w-xl">
+    <div className="px-5 pb-28 pt-6 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h1 className="text-[clamp(2.5rem,5vw,4.75rem)] font-bold leading-none tracking-[-0.055em]">
+              Studio blog<span className="text-[#d4af37]">.</span>
+            </h1>
+            <p className="mt-3 text-base leading-relaxed opacity-75">
+              Ideas and practical guides for event teams, brands and agencies.
+            </p>
+          </div>
+          <label className="relative block w-full lg:max-w-sm">
             <span className="sr-only">Search blogs</span>
             <Search
               size={16}
-              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#F1E9DB]/35"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 opacity-60"
               aria-hidden
             />
             <input
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value)
+                setPage(1)
+              }}
               placeholder="Search titles, topics, or keywords"
-              className="w-full rounded-full border border-white/12 bg-white/[0.03] py-3.5 pl-11 pr-11 text-sm text-[#F1E9DB] outline-none transition placeholder:text-[#F1E9DB]/35 focus:border-[#d4af37]/45 focus:bg-white/[0.05]"
+              className="w-full rounded-full border border-white/12 bg-white/[0.03] py-3.5 pl-11 pr-11 text-base outline-none transition placeholder:text-current/60 focus:border-[#d4af37]/45 focus:bg-white/[0.05]"
             />
             {query ? (
               <button
                 type="button"
-                onClick={() => setQuery('')}
+                onClick={() => { setQuery(''); setPage(1) }}
                 className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#F1E9DB]/45 transition hover:text-[#d4af37]"
                 aria-label="Clear search"
               >
@@ -113,114 +126,70 @@ export function InsightsListing({
             ) : null}
           </label>
 
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F1E9DB]/40 lg:text-right">
+        </div>
+
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-y border-current/15 py-4">
+          <label className="min-w-0">
+            <span className="sr-only">Filter by category</span>
+            <select
+              className="max-w-full truncate rounded-full border border-current/25 bg-transparent px-4 py-2.5 text-sm font-medium focus-visible:outline-[#d4af37]"
+              value={safeCategory}
+              onChange={(event) => {
+                setCategory(event.target.value)
+                setPage(1)
+              }}
+            >
+              {categories.map((item) => (
+                <option key={item} value={item} className="bg-[#090909] text-[#F1E9DB]">
+                  {item === 'All' ? 'All topics' : item}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p aria-live="polite" className="text-sm tabular-nums opacity-75">
+            {filtered.length > 0 ? `${rangeStart}–${rangeEnd} of ` : ''}
             {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
-            {filtered.length > 0 ? ` · ${rangeStart}–${rangeEnd}` : ''}
-            {safeCategory !== 'All' ? ` · ${safeCategory}` : ''}
           </p>
         </div>
 
-        <div
-          className="mt-6 flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          role="tablist"
-          aria-label="Filter by category"
-        >
-          {categories.map((item) => {
-            const active = item === safeCategory
-            return (
-              <button
-                key={item}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setCategory(item)}
-                className={[
-                  'shrink-0 rounded-full border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] transition',
-                  active
-                    ? 'border-[#d4af37]/55 bg-[#d4af37]/12 text-[#d4af37]'
-                    : 'border-white/12 text-[#F1E9DB]/55 hover:border-white/25 hover:text-[#F1E9DB]',
-                ].join(' ')}
-              >
-                {item}
-              </button>
-            )
-          })}
-        </div>
-
-        {featured ? (
+        {pagePosts.length > 0 ? (
           <>
-            <div className="mt-10 border-y border-white/10">
-              <article className="group relative py-10 md:py-14">
-                <StretchLink
-                  href={`/insights/${featured.slug}`}
-                  label={`Read featured article: ${featured.category}`}
-                />
-                <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-[#F1E9DB]/50">
-                  {currentPage === 1 ? (
-                    <>
-                      <span className="text-[#d4af37]">Featured</span>
-                      <span>·</span>
-                    </>
-                  ) : null}
-                  <span className={currentPage === 1 ? undefined : 'text-[#d4af37]'}>
-                    {featured.category}
-                  </span>
-                  <span>·</span>
-                  <span>{featured.date}</span>
-                  <span>·</span>
-                  <span>{featured.readTime}</span>
-                </div>
-
-                <h2 className="mt-5 max-w-4xl text-[clamp(1.85rem,4vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-[#F1E9DB] transition-colors group-hover:text-[#d4af37]">
-                  {featured.title}
-                </h2>
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F1E9DB]/65 md:text-lg">
-                  {featured.excerpt}
-                </p>
-                <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#F1E9DB]/55 transition-all group-hover:gap-3 group-hover:text-[#d4af37]">
-                  Read story
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </span>
-              </article>
-
-              <div className="divide-y divide-white/10">
-                {rest.map((post) => (
-                  <article
-                    key={post.slug}
-                    className="group relative grid gap-4 py-8 transition-colors hover:bg-white/[0.02] md:grid-cols-12 md:items-center md:gap-10 md:py-10"
+            <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {pagePosts.map((post, index) => (
+                <article key={post.slug} className="min-w-0">
+                  <Link
+                    href={`/insights/${post.slug}`}
+                    aria-label={post.title}
+                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-current/15 bg-white/[0.035] shadow-sm transition duration-300 hover:border-[#d4af37] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d4af37] motion-safe:hover:-translate-y-1"
                   >
-                    <StretchLink
-                      href={`/insights/${post.slug}`}
-                      label={`Read ${post.category} article`}
-                    />
-
-                    <div className="md:col-span-11">
-                      <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F1E9DB]/45">
-                        <span className="text-[#d4af37]">{post.category}</span>
-                        <span>·</span>
-                        <span>{post.date}</span>
-                        <span>·</span>
-                        <span>{post.readTime}</span>
-                      </div>
-                      <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-[#F1E9DB] transition-colors group-hover:text-[#d4af37] md:text-2xl">
+                    <div className="relative aspect-[16/9] overflow-hidden bg-black/10">
+                      <Cover post={post} eager={index < 3} />
+                      {post.category && (
+                        <span className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-xl bg-black/80 px-3 py-1.5 text-xs font-medium text-white [overflow-wrap:anywhere]">
+                          {post.category}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col p-5 xl:p-6">
+                      <p className="text-xs font-medium opacity-70">
+                        {[post.date, post.readTime].filter(Boolean).join(' · ')}
+                      </p>
+                      <h2 className="mt-3 text-xl font-semibold leading-tight tracking-[-0.025em] [overflow-wrap:anywhere] xl:text-2xl">
                         {post.title}
-                      </h3>
-                      <p className="mt-3 max-w-2xl leading-relaxed text-[#F1E9DB]/55">
+                      </h2>
+                      <p className="mb-6 mt-3 line-clamp-3 text-sm leading-relaxed opacity-75 [overflow-wrap:anywhere]">
                         {post.excerpt}
                       </p>
-                    </div>
-
-                    <div className="flex md:col-span-1 md:justify-end">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-[#F1E9DB]/40 transition-all group-hover:border-[#d4af37]/50 group-hover:text-[#d4af37]">
-                        <ArrowUpRight size={18} />
+                      <span className="mt-auto flex items-center justify-between border-t border-current/15 pt-4 text-sm font-semibold">
+                        Read article
+                        <span className="rounded-full bg-[#d4af37] p-2 text-black motion-safe:transition-transform motion-safe:group-hover:rotate-45">
+                          <ArrowUpRight size={18} aria-hidden />
+                        </span>
                       </span>
                     </div>
-                  </article>
-                ))}
-              </div>
+                  </Link>
+                </article>
+              ))}
             </div>
 
             {totalPages > 1 ? (
@@ -262,6 +231,7 @@ export function InsightsListing({
               onClick={() => {
                 setQuery('')
                 setCategory('All')
+                setPage(1)
               }}
               className="mt-5 font-mono text-xs uppercase tracking-[0.16em] text-[#d4af37] transition hover:text-[#F1E9DB]"
             >
