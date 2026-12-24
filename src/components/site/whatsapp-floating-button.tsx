@@ -10,7 +10,7 @@ export function WhatsAppFloatingButton({ settings }: { settings: PublicSiteSetti
       href={settings.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-4 z-[80] inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#25D366]/35 bg-[#111111]/90 shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-[#25D366]/60 sm:left-6"
+      className="sm:fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-4 z-[80] inline-flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-[#25D366]/35 bg-[#111111]/90 shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-[#25D366]/60 sm:left-6"
       aria-label="Chat on WhatsApp"
     >
       <svg viewBox="0 0 24 24" className="h-7 w-7 fill-[#25D366]" aria-hidden>

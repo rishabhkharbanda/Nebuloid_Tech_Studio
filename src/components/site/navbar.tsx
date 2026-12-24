@@ -59,8 +59,12 @@ function isActivePath(pathname: string, href: string) {
 }
 
 export function Navbar() {
-  const router = useRouter()
   const pathname = usePathname()
+  return <RouteNavbar key={pathname} pathname={pathname} />
+}
+
+function RouteNavbar({ pathname }: { pathname: string }) {
+  const router = useRouter()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -70,10 +74,6 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  useEffect(() => {
-    setMobileOpen(false)
-  }, [pathname])
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -105,7 +105,7 @@ export function Navbar() {
           : 'bg-gradient-to-r from-black/70 via-black/30 to-[#8A6A0A]/30',
       )}
     >
-      <div className="content-grid px-6 md:px-10 lg:px-16">
+      <div className="content-grid px-3 min-[360px]:px-6 md:px-10 lg:px-16">
         <div className="relative z-20 flex h-16 items-center justify-between md:h-20">
           <Link
             href="/"
@@ -129,7 +129,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="relative z-10 flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="relative z-10 flex shrink-0 items-center gap-1 min-[360px]:gap-2 sm:gap-3">
             <HeaderSearch />
             <ThemeToggle />
             <MagneticButton
@@ -171,8 +171,8 @@ export function Navbar() {
           >
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.12),transparent_45%),radial-gradient(ellipse_at_bottom_left,rgba(241,233,219,0.05),transparent_40%)]" />
 
-            <div className="relative flex h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 md:px-10">
-              <div className="mb-4 flex items-center justify-between gap-3">
+            <div className="relative flex h-full flex-col overflow-y-auto overscroll-contain px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 md:px-10">
+              <div className="mb-4 flex shrink-0 items-center justify-between gap-3">
                 <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#d4af37]">
                   Navigate
                 </p>
@@ -181,7 +181,7 @@ export function Navbar() {
                 </p>
               </div>
 
-              <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              <nav className="shrink-0">
                 <ul className="divide-y divide-white/10 border-y border-white/10">
                   {navLinks.map((link, index) => {
                     const active = isActivePath(pathname, link.href)
@@ -202,7 +202,7 @@ export function Navbar() {
                           href={link.href}
                           onClick={() => setMobileOpen(false)}
                           className={cn(
-                            'group flex items-center gap-4 py-3.5 transition-colors duration-300',
+                            'group flex items-center gap-3 py-2.5 transition-colors duration-300',
                             active ? 'text-[#d4af37]' : 'text-[#F1E9DB] active:text-[#d4af37]',
                           )}
                           aria-current={active ? 'page' : undefined}
@@ -215,7 +215,7 @@ export function Navbar() {
                           >
                             {String(index + 1).padStart(2, '0')}
                           </span>
-                          <span className="text-display-filled flex-1 text-[clamp(2rem,9vw,3.25rem)] tracking-[0.04em] transition-transform duration-300 group-active:translate-x-1">
+                          <span className="text-display-filled flex-1 text-[clamp(1.5rem,7vw,3.25rem)] tracking-[0.04em] transition-transform duration-300 group-active:translate-x-1">
                             {link.label}
                           </span>
                           <ArrowUpRight
