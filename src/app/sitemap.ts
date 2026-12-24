@@ -1,3 +1,4 @@
+import { canonicalArticlePath } from '@/lib/blog-search'
 import { marketPages } from '@/lib/market-pages'
 import { solutions } from '@/lib/event-solutions'
 import type { MetadataRoute } from 'next'
@@ -93,7 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...blogPosts.flatMap((post) => {
       const path = `/insights/${post.slug}`
-      if (!isIndexable(path, post)) {
+      if (!isIndexable(path, { ...post, canonicalPath: canonicalArticlePath(post.slug, post.canonicalPath) })) {
         return []
       }
       const date = post.dateModified || post.datePublished
