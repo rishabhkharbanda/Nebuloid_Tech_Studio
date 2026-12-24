@@ -40,6 +40,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/insights/what-is-an-ai-photo-booth',
+        destination: '/insights/how-does-an-ai-photo-booth-work',
+        permanent: true,
+      },
+      {
+        source: '/insights/what-is-an-ai-photo-booth-and-how-does-it-work',
+        destination: '/insights/how-does-an-ai-photo-booth-work',
+        permanent: true,
+      },
+      {
         source: '/blog',
         destination: '/insights',
         permanent: true,
