@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { JsonLd } from '@/components/site/json-ld'
 import { InsightsListing } from '@/components/site/insights-listing'
@@ -30,6 +31,12 @@ type PageProps = {
 
 export default async function InsightsIndexPage({ searchParams }: PageProps) {
   const posts = await getBlogPostsForListingCached()
+  const topics = new Map<string, typeof posts>()
+  for (const post of posts) {
+    const topic = post.category.trim() || 'General'
+    const group = topics.get(topic) ?? []
+    topics.set(topic, [...group, post])
+  }
   const params = await searchParams
   const initialCategory = params.category?.trim() || 'All'
   const defaultImage = await getDefaultBlogImageUrl()
@@ -70,6 +77,25 @@ export default async function InsightsIndexPage({ searchParams }: PageProps) {
           }
         })}
       />
+      <nav aria-label="Blog archive" className="content-grid px-6 pb-24 lg:px-16">
+        <h2 className="mb-6 text-3xl font-semibold">Browse all articles by topic</h2>
+        <div className="grid items-start gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from(topics).sort(([a], [b]) => a.localeCompare(b)).map(([topic, group]) => (
+            <details key={topic} className="border-t border-current/15">
+              <summary className="cursor-pointer py-4 font-medium">{topic} ({group.length})</summary>
+              <ul className="mb-6 space-y-3">
+                {group.map(post => (
+                  <li key={post.slug}>
+                    <Link prefetch={false} className="block py-1 underline underline-offset-4" href={`/insights/${post.slug}`}>
+                      {post.title.replace(/\s*\| Nebuloid Tech Studio$/i, '')}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </nav>
     </PageShell>
   )
 }

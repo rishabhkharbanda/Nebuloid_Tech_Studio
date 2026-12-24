@@ -199,13 +199,65 @@ function withDelhiExpoStaticSeo<T extends {
   }
 }
 
+const mergedBoothArticles = new Set([
+  'what-is-an-ai-photo-booth',
+  'what-is-an-ai-photo-booth-and-how-does-it-work',
+])
+
+function editorialBlogPost(row: ReturnType<typeof mapCmsBlogToPublic>) {
+  const post = withDelhiExpoStaticSeo(row)
+  const original = post.bodyHtml || post.body.join(' ')
+  if (post.slug === 'ai-photo-booth-case-study' && original.includes('Replace the illustrative details')) {
+    const title = 'AI Photo Booth Case Study: India’s Pavilion at FILBo'
+    const excerpt = 'How Nebuloid and the National Book Trust brought themed portraits, a touchscreen quiz and an interactive map to the Bogotá International Book Fair.'
+    const image = '/assets/digital-experiences/filbo/filbo-hero.jpg'
+    return {
+      ...post, title, excerpt, metaTitle: title, metaDescription: excerpt, image,
+      imageAlt: 'India’s pavilion at the Bogotá International Book Fair',
+      ogImageUrl: image, twitterImageUrl: image, readTime: '2 min read',
+      dateModified: '2026-12-25T00:00:00.000Z',
+      bodyHtml: `
+        <h2>The brief</h2>
+        <p>At the Bogotá International Book Fair, the National Book Trust wanted visitors to explore Indian culture inside India’s pavilion. Nebuloid built two ways to participate. Guests could step into a themed portrait or explore the country through a game.</p>
+        <h2>From camera to keepsake</h2>
+        <p>The selfie booth used a visitor’s photograph to create a portrait in a scene inspired by India. The themes included traditional wedding attire and wildlife settings with an elephant or a lioness. Each visitor could download the branded image by scanning a QR code.</p>
+        <p>The choice of scene was part of the experience. Someone interested in wildlife could take away a different image from a guest curious about wedding traditions, even though both used the same camera station.</p>
+        <h2>A second route through the pavilion</h2>
+        <p>Visitors who preferred a game could try the India Quiz or use the Interactive Map Explorer on a touchscreen. The map invited exploration without a score, while the quiz gave groups a challenge to share.</p>
+        <h2>What another exhibitor can use</h2>
+        <p>Give guests a choice that makes sense for the subject. For a travel stand, that could mean choosing a landscape for a portrait or building a route on a map. To evaluate a similar installation, track completed portraits, successful downloads and game completions separately. A single guest can take part in all three.</p>
+        <p><a href="/digital-experiences/national-book-trust-filbo">See the FILBo project gallery and example portraits</a> or <a href="/insights/how-does-an-ai-photo-booth-work">follow the camera and delivery workflow</a>.</p>
+      `,
+    }
+  }
+  if (post.slug === 'how-does-an-ai-photo-booth-work' && post.bodyHtml.includes('The End-to-End Process')) {
+    const title = 'What Is an AI Photo Booth and How Does It Work?'
+    const excerpt = 'Follow a guest from camera capture to QR download. Compare AI and traditional booths and see a real example from India’s pavilion at FILBo.'
+    return {
+      ...post, title, excerpt, metaTitle: title, metaDescription: excerpt,
+      dateModified: post.dateModified > '2026-12-25T00:00:00.000Z' ? post.dateModified : '2026-12-25T00:00:00.000Z',
+      bodyHtml: post.bodyHtml + `
+        <h2>When is an AI booth a better fit than a traditional photo booth?</h2>
+        <p>A traditional booth is a good choice when guests want an accurate group photo with a branded frame. An AI booth can place guests in a new setting or illustrate them in a chosen style. That extra processing step means you should test the wait for the finished image as well as the speed of the camera.</p>
+        <p>For a busy stand, let the next visitor take a picture while the previous guest collects theirs. Rehearse a failed download and offer a standard photo if the rendering queue stalls.</p>
+        <h2>What does that look like at a live event?</h2>
+        <p>At the Bogotá International Book Fair, visitors to India’s pavilion could take home a themed portrait or play a touchscreen game. <a href="/insights/ai-photo-booth-case-study">Read the FILBo case study</a> and <a href="/insights/best-ai-photo-booth-software">compare software before booking</a>.</p>
+      `,
+    }
+  }
+  return post
+}
+
 export async function getBlogPostBySlug(slug: string) {
   if (cmsEnabled()) {
     try {
       const cmsPost = await getPublishedBlogBySlug(slug)
-      if (cmsPost) return withDelhiExpoStaticSeo(mapCmsBlogToPublic(cmsPost))
-    } catch {
-      // Fall through to static content.
+      if (cmsPost) return editorialBlogPost(mapCmsBlogToPublic(cmsPost))
+    } catch (error) {
+      // A database outage must not turn a published CMS article into a cached 404.
+      const fallback = getStaticBlogPostBySlug(slug)
+      if (fallback) return fallback
+      throw error
     }
   }
   return getStaticBlogPostBySlug(slug)
@@ -252,11 +304,11 @@ export function getAllServiceSlugsSync() {
 }
 
 export async function getAllBlogSlugs() {
-  const staticSlugs = blogPosts.map((post) => post.slug)
+  const staticSlugs = blogPosts.map((post) => post.slug).filter(slug => !mergedBoothArticles.has(slug))
   if (!cmsEnabled()) return staticSlugs
   try {
     const cmsPosts = await getPublishedBlogPostsCms()
-    return Array.from(new Set([...cmsPosts.map((post) => post.slug), ...staticSlugs]))
+    return Array.from(new Set([...cmsPosts.map((post) => post.slug).filter(slug => !mergedBoothArticles.has(slug)), ...staticSlugs]))
   } catch {
     return staticSlugs
   }
@@ -267,7 +319,7 @@ export function getAllBlogSlugsSync() {
 }
 
 export async function getBlogPostsForListing() {
-  const staticList = blogPosts.map((post) => {
+  const staticList = blogPosts.filter(post => !mergedBoothArticles.has(post.slug)).map((post) => {
     const details = blogDetails[post.slug]
     const datePublished = parseBlogDate(post.date)
     return {
@@ -296,7 +348,9 @@ export async function getBlogPostsForListing() {
     try {
       const cmsPosts = await getPublishedBlogPostsCms()
       if (cmsPosts.length > 0) {
-        const cmsMapped = cmsPosts.map((post) => withDelhiExpoStaticSeo(mapCmsBlogToPublic(post)))
+        const cmsMapped = cmsPosts
+          .filter(post => !mergedBoothArticles.has(post.slug))
+          .map(post => editorialBlogPost(mapCmsBlogToPublic(post)))
         const cmsSlugs = new Set(cmsMapped.map((post) => post.slug))
         return [...cmsMapped, ...staticList.filter((post) => !cmsSlugs.has(post.slug))]
       }

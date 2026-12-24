@@ -42,7 +42,10 @@ function imgSrc(tag: string) {
 export function stripAttachedSections(html: string) {
   if (!html.trim()) return ''
 
-  let next = html
+  let next = html.replace(
+    /\/insights\/what-is-an-ai-photo-booth(?:-and-how-does-it-work)?(?=["'?#])/gi,
+    '/insights/how-does-an-ai-photo-booth-work',
+  )
 
   // File / attachment blocks
   next = next.replace(

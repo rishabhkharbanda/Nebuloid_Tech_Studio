@@ -184,6 +184,28 @@ export default async function InsightPage({ params }: PageProps) {
                   ))}
                 </div>
               )}
+              {slug === 'interactive-exhibition-displays' && (
+                <section className="mt-10 border-t border-current/20 pt-8">
+                  <h2 className="text-3xl font-semibold">How BharatTex paired a large display with a touchscreen</h2>
+                  <p className="mt-5 text-lg leading-relaxed">
+                    At BharatTex, the Punjab pavilion followed the textile journey from farm to fibre,
+                    fabric, fashion and foreign markets. Nebuloid used a large display to show the
+                    five stages together. At a separate kiosk, visitors could explore the textiles
+                    of Punjab at their own pace.
+                  </p>
+                  <Image src="/assets/digital-experiences/bharattex/interactive-kiosk.jpg"
+                    alt="Touchscreen showing the textiles of Punjab at BharatTex"
+                    width={1080} height={720} className="mt-6 h-auto w-full rounded-2xl" />
+                  <p className="mt-5 text-lg leading-relaxed">
+                    The two screens had different jobs. A group could follow the story on the wall
+                    while one visitor explored a specific textile. When planning a similar stand,
+                    check that someone using the touchscreen does not block the view from the aisle.
+                  </p>
+                  <Link className="mt-5 inline-block underline underline-offset-4" href="/digital-experiences/bharattex">
+                    See the BharatTex pavilion and installation photos
+                  </Link>
+                </section>
+              )}
               {guide && (
                 <section className="mt-10 rounded-2xl border border-current/20 p-6">
                   {guide.question && (

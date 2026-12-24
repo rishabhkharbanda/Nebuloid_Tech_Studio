@@ -10,7 +10,7 @@ const cacheOptions = { revalidate: ONE_DAY_IN_SECONDS, tags: [CMS_CACHE_TAG] }
 
 export const getBlogPostsForListingCached = unstable_cache(
   getBlogPostsForListing,
-  ['blog-posts-listing'],
+  ['blog-posts-listing-v2'],
   cacheOptions,
 )
 
