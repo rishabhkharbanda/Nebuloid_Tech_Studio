@@ -1,3 +1,4 @@
+import { markets, marketPages } from '@/lib/market-pages'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
@@ -5,6 +6,16 @@ import { JsonLd } from '@/components/site/json-ld'
 import { PageShell } from '@/components/site/page-shell'
 import { solutionGroups, solutions } from '@/lib/event-solutions'
 import { createPageMetadata, getItemListSchema } from '@/lib/seo'
+
+const groups = [...solutionGroups, ...Object.values(markets)]
+const entries = [
+  ...solutions.map(item => ({ ...item, href: '/event-solutions/' + item.slug })),
+  ...marketPages.map(item => ({ ...item, group: markets[item.market], href: '/' + item.market + '/' + item.slug })),
+]
+
+function anchor(group: string) {
+  return group === markets.usa ? 'usa' : group.toLowerCase().replaceAll(' ', '-')
+}
 
 const title = 'Event Technology Solutions and Planning Guides'
 const description = 'Compare exhibition games, AI activations, digital pavilions and event registration options. Find a sample visitor journey and a checklist for your brief.'
@@ -17,8 +28,8 @@ export default function EventSolutions() {
     <PageShell>
       <JsonLd data={getItemListSchema({
         name: title, description, path,
-        items: solutions.map((item) => ({
-          name: item.title, description: item.intro, path: `${path}/${item.slug}`,
+        items: entries.map((item) => ({
+          name: item.title, description: item.intro, path: item.href,
         })),
       })} />
       <div className="content-grid px-6 pb-28 pt-10 sm:px-24">
@@ -28,17 +39,17 @@ export default function EventSolutions() {
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed">{description}</p>
         <nav aria-label="Jump to a category" className="mt-8 flex flex-wrap gap-3">
-          {solutionGroups.map((group) => (
-            <a key={group} href={`#${group.toLowerCase().replaceAll(' ', '-')}`}
+          {groups.map((group) => (
+            <a key={group} href={`#${anchor(group)}`}
               className="rounded-full border border-white/30 px-4 py-3 text-sm hover:underline">
               {group}
             </a>
           ))}
         </nav>
-        {solutionGroups.map((group) => {
-          const pages = solutions.filter((item) => item.group === group)
+        {groups.map((group) => {
+          const pages = entries.filter((item) => item.group === group)
           return (
-            <section key={group} id={group.toLowerCase().replaceAll(' ', '-')}
+            <section key={group} id={anchor(group)}
               className="mt-16 grid scroll-mt-28 gap-6 border-t border-white/20 pt-7 lg:grid-cols-[2fr_3fr] lg:gap-16">
               <div>
                 <h2 className="text-3xl font-semibold tracking-tight">{group}</h2>
@@ -49,7 +60,7 @@ export default function EventSolutions() {
               <ul>
                 {pages.map((item) => (
                   <li key={item.slug} className="border-b border-white/15">
-                    <Link href={`${path}/${item.slug}`} prefetch={false}
+                    <Link href={item.href} prefetch={false}
                       className="group flex items-center justify-between gap-4 py-5 text-lg font-medium">
                       <span className="group-hover:underline">{item.title}</span>
                       <ArrowUpRight aria-hidden size={20} className="shrink-0" />
