@@ -41,7 +41,7 @@ export default async function EventSolution({ params }: Props) {
         ]),
         getFaqSchema([{ question: page.question, answer: page.answer }]),
       ]} />
-      <article className="content-grid px-6 pb-28 pt-4 md:px-10 lg:px-16">
+      <article className="content-grid px-6 pb-28 pt-4 sm:px-24">
         <Link href={hub} className="inline-block py-3 text-sm hover:underline">← All event solutions</Link>
         <div className="mt-7 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
           <div className="min-w-0">
