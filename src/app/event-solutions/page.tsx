@@ -38,6 +38,7 @@ export default function EventSolutions() {
           Event technology solutions
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed">{description}</p>
+        <Link href="/tools" className="mt-5 inline-block rounded-full bg-[#d4af37] px-5 py-3 font-semibold text-black">Free calculators and planning checklist ↗</Link>
         <nav aria-label="Jump to a category" className="mt-8 flex flex-wrap gap-3">
           {groups.map((group) => (
             <a key={group} href={`#${anchor(group)}`}
