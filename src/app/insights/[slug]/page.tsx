@@ -8,7 +8,8 @@ import { BlogToc } from '@/components/site/blog-toc'
 import { JsonLd } from '@/components/site/json-ld'
 import { PageShell } from '@/components/site/page-shell'
 import { enrichBlogHtml } from '@/lib/blog-html'
-import { getDefaultBlogImageUrl, resolveBlogImage, resolveBlogImageAlt } from '@/lib/blog-image'
+import { blogCover } from '@/lib/blog-cover'
+import { getDefaultBlogImageUrl } from '@/lib/blog-image'
 import { getAllBlogSlugs, getBlogPostBySlug, getRelatedBlogPosts } from '@/lib/content'
 import {
   absoluteUrl,
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: post.metaDescription || post.excerpt,
     path: `/insights/${slug}`,
     canonicalPath: post.canonicalPath || `/insights/${slug}`,
-    image: resolveBlogImage(post.ogImageUrl || post.image, defaultImage),
+    image: blogCover(post, defaultImage).social,
     type: 'article',
     noIndex: post.robotsIndex === false,
     publishedTime: post.datePublished || parseBlogDate(post.date),
@@ -71,8 +72,8 @@ export default async function InsightPage({ params }: PageProps) {
   const modified = post.dateModified || published
   const articleUrl = absoluteUrl(post.canonicalPath || `/insights/${slug}`)
   const { html: bodyHtml, headings } = enrichBlogHtml(post.bodyHtml || '')
-  const coverImage = resolveBlogImage(post.image, defaultImage)
-  const coverAlt = resolveBlogImageAlt(post.image, post.imageAlt, post.title)
+  const cover = blogCover(post, defaultImage)
+  const suggestions = related.map(item => ({ ...item, ...blogCover(item, defaultImage) }))
 
   return (
     <PageShell>
@@ -87,7 +88,7 @@ export default async function InsightPage({ params }: PageProps) {
             title: post.title,
             description: post.excerpt,
             path: post.canonicalPath || `/insights/${slug}`,
-            image: resolveBlogImage(post.ogImageUrl || post.image, defaultImage),
+            image: cover.social,
             datePublished: published,
             dateModified: modified,
             category: post.category,
@@ -148,10 +149,10 @@ export default async function InsightPage({ params }: PageProps) {
 
           <BlogArticleTools title={post.title} url={articleUrl} />
 
-          <div className="relative mt-12 aspect-[21/9] overflow-hidden rounded-3xl border border-white/10">
+          <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl border border-white/10">
             <Image
-              src={coverImage}
-              alt={coverAlt}
+              src={cover.image}
+              alt={cover.imageAlt}
               fill
               className="object-cover"
               sizes="100vw"
@@ -267,13 +268,13 @@ export default async function InsightPage({ params }: PageProps) {
                 </Link>
               </div>
               <ul className="mt-8 grid gap-6 md:grid-cols-3">
-                {related.map((item) => (
+                {suggestions.map((item) => (
                   <li key={item.slug}>
                     <Link href={`/insights/${item.slug}`} className="group block h-full">
                       <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-xl border border-white/10">
                         <Image
-                          src={resolveBlogImage(item.image, defaultImage)}
-                          alt={resolveBlogImageAlt(item.image, item.imageAlt, item.title)}
+                          src={item.image}
+                          alt={item.imageAlt}
                           fill
                           loading="lazy"
                           quality={65}

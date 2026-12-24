@@ -3,7 +3,8 @@ import { JsonLd } from '@/components/site/json-ld'
 import { InsightsListing } from '@/components/site/insights-listing'
 import { PageShell } from '@/components/site/page-shell'
 import { getBlogPostsForListingCached } from '@/lib/cms/cached-content'
-import { getDefaultBlogImageUrl, resolveBlogImage, resolveBlogImageAlt } from '@/lib/blog-image'
+import { blogCover } from '@/lib/blog-cover'
+import { getDefaultBlogImageUrl } from '@/lib/blog-image'
 import { createPageMetadata, getBreadcrumbSchema, getItemListSchema } from '@/lib/seo'
 
 /** Keep CMS publishes visible without a full redeploy. */
@@ -56,7 +57,7 @@ export default async function InsightsIndexPage({ searchParams }: PageProps) {
       <InsightsListing
         initialCategory={initialCategory}
         posts={posts.map((post) => {
-          const rawImage = post.image || post.ogImageUrl || undefined
+          const { image, imageAlt } = blogCover(post, defaultImage)
           return {
             slug: post.slug,
             title: post.title,
@@ -64,8 +65,8 @@ export default async function InsightsIndexPage({ searchParams }: PageProps) {
             date: post.date,
             category: post.category,
             readTime: post.readTime,
-            image: resolveBlogImage(rawImage, defaultImage),
-            imageAlt: resolveBlogImageAlt(rawImage, post.imageAlt, post.title),
+            image,
+            imageAlt,
           }
         })}
       />
