@@ -91,7 +91,8 @@ export function stripAttachedSections(html: string) {
 
 /** Inject stable ids into h2/h3 and return a TOC list for in-article navigation. */
 export function enrichBlogHtml(html: string): { html: string; headings: BlogHeading[] } {
-  const cleaned = stripAttachedSections(html)
+  // The page template already owns the article's main heading.
+  const cleaned = stripAttachedSections(html).replace(/<(\/?)h1\b/gi, '<$1h2')
   if (!cleaned) return { html: '', headings: [] }
 
   const used = new Set<string>()

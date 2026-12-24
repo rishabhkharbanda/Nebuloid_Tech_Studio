@@ -1,3 +1,4 @@
+import { articleGuide, canonicalArticlePath, searchSnippet } from '@/lib/blog-search'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -39,10 +40,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const defaultImage = await getDefaultBlogImageUrl()
 
   return createPageMetadata({
-    title: post.metaTitle || post.title,
-    description: post.metaDescription || post.excerpt,
+    ...searchSnippet(slug, post.metaTitle || post.title, post.metaDescription || post.excerpt),
     path: `/insights/${slug}`,
-    canonicalPath: post.canonicalPath || `/insights/${slug}`,
+    canonicalPath: canonicalArticlePath(slug, post.canonicalPath),
     image: blogCover(post, defaultImage).social,
     type: 'article',
     noIndex: post.robotsIndex === false,
@@ -68,9 +68,10 @@ export default async function InsightPage({ params }: PageProps) {
     getRelatedBlogPosts(slug, 3),
     getDefaultBlogImageUrl(),
   ])
+  const guide = articleGuide(slug)
   const published = post.datePublished || parseBlogDate(post.date)
   const modified = post.dateModified || published
-  const articleUrl = absoluteUrl(post.canonicalPath || `/insights/${slug}`)
+  const articleUrl = absoluteUrl(canonicalArticlePath(slug, post.canonicalPath))
   const { html: bodyHtml, headings } = enrichBlogHtml(post.bodyHtml || '')
   const cover = blogCover(post, defaultImage)
   const suggestions = related.map(item => ({ ...item, ...blogCover(item, defaultImage) }))
@@ -87,7 +88,7 @@ export default async function InsightPage({ params }: PageProps) {
           getArticleSchema({
             title: post.title,
             description: post.excerpt,
-            path: post.canonicalPath || `/insights/${slug}`,
+            path: canonicalArticlePath(slug, post.canonicalPath),
             image: cover.social,
             datePublished: published,
             dateModified: modified,
@@ -182,6 +183,19 @@ export default async function InsightPage({ params }: PageProps) {
                     </p>
                   ))}
                 </div>
+              )}
+              {guide && (
+                <section className="mt-10 rounded-2xl border border-current/20 p-6">
+                  {guide.question && (
+                    <>
+                      <h2 className="text-2xl font-semibold">{guide.question}</h2>
+                      <p className="mt-3 text-lg leading-relaxed">{guide.example}</p>
+                    </>
+                  )}
+                  <Link href={guide.href} className="inline-block py-3 font-semibold underline underline-offset-4">
+                    {guide.label}
+                  </Link>
+                </section>
               )}
             </div>
 
