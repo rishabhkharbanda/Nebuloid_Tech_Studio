@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: service.metaDescription || service.intro,
       path: `/experiences/${slug}`,
       canonicalPath: service.canonicalPath || `/experiences/${slug}`,
+      noIndex: service.robotsIndex === false,
       image: service.image,
       keywords: [
         service.focusKeyword,

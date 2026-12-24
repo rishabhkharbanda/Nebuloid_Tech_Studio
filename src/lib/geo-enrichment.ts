@@ -455,6 +455,89 @@ export function getTechnologyGeo(slug: string) {
   return null
 }
 
+const technologyGuides: Record<string, { overview: string; faq: GeoFaq; useCases: string[] }> = {
+  'qr-check-in-systems': {
+    overview: 'A scan connects an invitation to the guest list so staff can confirm admission and issue the right badge.',
+    faq: {
+      question: 'How many check-in lanes should we plan for?',
+      answer: 'Time a full scan and badge handover, then compare the number each lane can handle in 15 minutes with your busiest arrival window. Allow extra capacity for exceptions.',
+    },
+    useCases: ['Conference entrances', 'VIP registration desks'],
+  },
+  'interactive-games': {
+    overview: 'A visitor takes on a short challenge at the stand. The result can lead into a product demonstration or a conversation with the sales team.',
+    faq: {
+      question: 'Which game works best for a busy exhibition aisle?',
+      answer: 'A quick prize wheel keeps queues moving. A product quiz works well when visitors have time to learn about a feature before speaking to your team.',
+    },
+    useCases: ['Product quizzes at trade shows', 'Team challenges at corporate events'],
+  },
+  'led-wall-content': {
+    overview: 'Stage visuals are mapped to the dimensions and pixel layout of each LED panel so artwork lines up across the set.',
+    faq: {
+      question: 'What should we get from the LED vendor before design starts?',
+      answer: 'Ask for the pixel map, playback specifications and a stage drawing. Mark any areas that speakers, furniture or side screens may obscure.',
+    },
+    useCases: ['Awards ceremonies', 'Product reveal sequences'],
+  },
+  'venue-navigation': {
+    overview: 'A digital venue guide connects a guest’s current position with the next hall, stand or session on their itinerary.',
+    faq: {
+      question: 'Where should we place digital maps?',
+      answer: 'Start at entrances, lift exits and corridor junctions. Orient each map to the direction the visitor faces and include an accessible route.',
+    },
+    useCases: ['Multi-hall exhibitions', 'Conference room changes'],
+  },
+  'event-websites': {
+    overview: 'An event site gives prospective attendees a place to check the programme and decide which sessions to attend before registering.',
+    faq: {
+      question: 'What information should be ready before registration opens?',
+      answer: 'Publish dates, venue details, eligibility, ticket terms and a contact for questions. Label provisional sessions clearly so visitors know what may change.',
+    },
+    useCases: ['Conference registration', 'Speaker and agenda directories'],
+  },
+  'mobile-applications': {
+    overview: 'An attendee app keeps the day’s schedule and venue information together on a guest’s phone during the event.',
+    faq: {
+      question: 'Which updates should trigger a notification?',
+      answer: 'Reserve alerts for changes that affect attendance, such as a room move or a delayed start. Put routine announcements in the event feed.',
+    },
+    useCases: ['Personal conference agendas', 'Live session polls'],
+  },
+  'digital-signage': {
+    overview: 'A network of screens can show different messages at entrances, meeting rooms and sponsor areas throughout the day.',
+    faq: {
+      question: 'How can we check whether a sign is readable?',
+      answer: 'Test a sample from the farthest viewing point under venue lighting. Check that someone walking past can read the destination and direction in one glance.',
+    },
+    useCases: ['Registration queue directions', 'Session room schedules'],
+  },
+  'live-dashboards': {
+    overview: 'An operations dashboard brings counts from entry lanes and activity zones into one view so organisers can spot a change during the show.',
+    faq: {
+      question: 'How should we interpret an unexpected fall in scans?',
+      answer: 'Check the last update time and confirm the device connection with floor staff before treating the drop as a change in attendance.',
+    },
+    useCases: ['Entrance traffic monitoring', 'Sponsor activity reporting'],
+  },
+  'lead-capture': {
+    overview: 'A lead record connects a visitor’s contact details with the product or activity that prompted the conversation.',
+    faq: {
+      question: 'Which fields should an exhibitor collect?',
+      answer: 'Start with a preferred contact method, product interest and the requested next step. Explain how details will be used and record follow-up permission separately.',
+    },
+    useCases: ['Demo requests', 'Exhibitor follow-up lists'],
+  },
+  'motion-graphics': {
+    overview: 'Motion graphics use animated type, logos and transitions to cue speakers, introduce segments and guide attention on stage.',
+    faq: {
+      question: 'How do we prepare graphics for a changing running order?',
+      answer: 'Keep speaker introductions and transitions in separate files. Prepare a looping holding screen for gaps and rehearse cue names with the playback team.',
+    },
+    useCases: ['Speaker introductions', 'Stage transitions'],
+  },
+}
+
 /** Lightweight GEO fallback so every technology page still exposes FAQ-ready structure when curated copy is absent. */
 export function getTechnologyGeoOrFallback(
   slug: string,
@@ -464,8 +547,9 @@ export function getTechnologyGeoOrFallback(
 ): GeoEnrichment {
   const curated = getTechnologyGeo(slug)
   if (curated) return curated
+  const guide = technologyGuides[slug]
   return {
-    whatIsIt: intro,
+    whatIsIt: guide?.overview ?? intro,
     benefits: [
       `Stronger on-ground engagement with ${title.toLowerCase()}`,
       'Operational reliability for live venues',
@@ -479,16 +563,16 @@ export function getTechnologyGeoOrFallback(
       'Report engagement outcomes after the event',
     ],
     industries: sharedIndustries,
-    useCases: [
+    useCases: guide?.useCases ?? [
       'Corporate conferences',
       'Exhibitions and trade shows',
       'Brand activations',
     ],
     whyChooseUs: sharedWhy,
     faqs: [
-      {
-        question: `How does Nebuloid use ${title} at events?`,
-        answer: intro,
+      guide?.faq ?? {
+        question: `What should we share when planning ${title}?`,
+        answer: 'Send the venue plan, event schedule, audience size and any technical restrictions.',
       },
       {
         question: `Can Nebuloid deploy ${title} across India?`,
@@ -496,7 +580,7 @@ export function getTechnologyGeoOrFallback(
           'Yes. Nebuloid supports event technology deployments nationwide with creative, technical, and on-ground operations.',
       },
     ],
-    conclusion: `${title} is most effective when creative, technology, and operations work as one system — the Nebuloid approach to event experiences.`,
+    conclusion: `To plan ${title}, share your event dates, venue and expected attendance with our team.`,
     relatedLinks: [
       ...(slug === 'interactive-games'
         ? [

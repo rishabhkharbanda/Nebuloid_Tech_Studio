@@ -1,13 +1,14 @@
 import type { MetadataRoute } from 'next'
 import {
-  getAllDigitalProjectSlugs,
+  getAllDigitalProjectSlugsSync,
   getAllIndustrySlugs,
   getAllProjectSlugs,
-  getAllServiceSlugs,
+  getAllServiceSlugsSync,
   getAllTechnologySlugs,
   getBlogPostsForListing,
 } from '@/lib/content'
-import { resolveAllLocationLandingSlugs } from '@/lib/location-landings'
+import { listDigitalCardsCms, listExperienceServicesCms, listLocationLandingsCms } from '@/lib/cms/queries'
+import { getAllLocationLandingSlugs } from '@/lib/location-landings'
 import { absoluteUrl } from '@/lib/seo'
 
 const staticRoutes: MetadataRoute.Sitemap = [
@@ -28,19 +29,45 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: absoluteUrl('/terms'), changeFrequency: 'yearly', priority: 0.3 },
 ]
 
+type SitemapRecord = {
+  slug: string
+  robotsIndex?: boolean | null
+  canonicalPath?: string | null
+}
+
+function isIndexable(path: string, record: SitemapRecord) {
+  return record.robotsIndex !== false && (!record.canonicalPath || record.canonicalPath === path)
+}
+
+// A published CMS override can also remove a static URL from the sitemap.
+function indexableSlugs(prefix: string, defaults: string[], records: SitemapRecord[]) {
+  const slugs = new Set(defaults)
+  for (const record of records) {
+    if (isIndexable(prefix + record.slug, record)) slugs.add(record.slug)
+    else slugs.delete(record.slug)
+  }
+  return Array.from(slugs)
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [digitalSlugs, blogPosts, locationSlugs, serviceSlugs] = await Promise.all([
-    getAllDigitalProjectSlugs(),
+  const [digital, blogPosts, locations, services] = await Promise.all([
+    listDigitalCardsCms(false),
     getBlogPostsForListing(),
-    resolveAllLocationLandingSlugs(),
-    getAllServiceSlugs(),
+    listLocationLandingsCms(),
+    listExperienceServicesCms(false),
   ])
+  const digitalSlugs = indexableSlugs('/digital-experiences/', getAllDigitalProjectSlugsSync(), digital)
+  const locationSlugs = indexableSlugs(
+    '/',
+    getAllLocationLandingSlugs(),
+    locations.filter((row) => row.status === 'published'),
+  )
+  const serviceSlugs = indexableSlugs(
+    '/experiences/',
+    [...getAllServiceSlugsSync(), ...getAllProjectSlugs()],
+    services,
+  )
   const dynamicRoutes: MetadataRoute.Sitemap = [
-    ...getAllProjectSlugs().map((slug) => ({
-      url: absoluteUrl(`/experiences/${slug}`),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
     ...digitalSlugs.map((slug) => ({
       url: absoluteUrl(`/digital-experiences/${slug}`),
       changeFrequency: 'monthly' as const,
@@ -53,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...blogPosts.flatMap((post) => {
       const path = `/insights/${post.slug}`
-      if (post.robotsIndex === false || (post.canonicalPath && post.canonicalPath !== path)) {
+      if (!isIndexable(path, post)) {
         return []
       }
       const date = post.dateModified || post.datePublished
