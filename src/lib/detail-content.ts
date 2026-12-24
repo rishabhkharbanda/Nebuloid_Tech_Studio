@@ -654,25 +654,28 @@ export const technologyDetails: Record<
   }
 > = {
   'touchscreen-kiosks': {
-    intro: 'Self-service interfaces that put control in the guest\'s hands — registration, information, and interaction at scale.',
+    intro: 'Help guests find stands, explore products and register at exhibitions with touchscreen kiosks. Plan for multilingual content and offline use at the venue.',
     sections: [
-      { title: 'Use Cases', content: 'Registration, wayfinding, product demos, surveys, and gamified experiences deployed on robust touchscreen hardware.' },
+      { title: 'Choosing a kiosk location', content: 'Put a wayfinding kiosk near the entrance and a product demo beside the display. Check power access, screen glare and room for visitors to queue without blocking the aisle.' },
+      { title: 'Applications', content: 'Registration, wayfinding, product demos, surveys, and gamified experiences deployed on robust touchscreen hardware.' },
       { title: 'Impact', content: 'Reduces staff load, speeds up guest flow, and creates tactile moments that feel modern and intuitive.' },
     ],
     highlights: ['Self-service registration', 'Interactive demos', 'On-site surveys', 'Branded UI design', 'Offline-capable systems'],
   },
   'qr-check-in-systems': {
-    intro: 'Frictionless arrival experiences that process guests in seconds — not minutes.',
+    intro: 'Manage conference arrivals with QR invitations, on-site badge printing and live attendance tracking. Plan separate check-in lanes for VIPs and walk-ins.',
     sections: [
-      { title: 'Use Cases', content: 'Pre-event QR invitations, on-site scanning stations, VIP fast lanes, and real-time attendance tracking.' },
+      { title: 'Planning check-in lanes', content: 'Estimate arrivals during the busiest 15 minutes. Test the full journey from QR scan to badge collection, then reserve a staffed desk for missing invitations and name corrections.' },
+      { title: 'Applications', content: 'Pre-event QR invitations, on-site scanning stations, VIP fast lanes, and real-time attendance tracking.' },
       { title: 'Impact', content: 'Eliminates queue bottlenecks and gives operations teams live visibility into guest flow.' },
     ],
     highlights: ['QR invitations', 'Scan stations', 'Badge triggers', 'VIP flows', 'Live attendance data'],
   },
   'ai-photo-booths': {
-    intro: 'AI-powered photo experiences that generate shareable moments and measurable social amplification.',
+    intro: 'Create branded AI portraits for corporate events and exhibitions in India. Guests choose a theme, take a photo and collect their image by QR code.',
     sections: [
-      { title: 'Use Cases', content: 'Branded AI photo booths with custom overlays, instant social sharing, and real-time usage analytics.' },
+      { title: 'Planning your photo booth', content: 'Share the event date, venue, guest count and busiest hour. If everyone arrives after a keynote, plan for that rush when deciding how many photo stations to use.' },
+      { title: 'Applications', content: 'Branded AI photo booths with custom overlays, instant social sharing, and real-time usage analytics.' },
       { title: 'Impact', content: 'Creates the most shared moment of the event while capturing rich engagement data.' },
     ],
     highlights: ['Custom AI overlays', 'Instant sharing', 'Branded templates', 'Touch interface', 'Usage analytics'],
@@ -718,9 +721,10 @@ export const technologyDetails: Record<
     highlights: ['Session displays', 'Sponsor loops', 'Directional signs', 'Social walls', 'Live countdowns'],
   },
   'interactive-games': {
-    intro: 'Gamified experiences that turn passive booth visitors into active participants.',
+    intro: 'Bring visitors to your exhibition stall with branded touchscreen quizzes, prize wheels and leaderboard games. Choose a format that fits your space and audience.',
     sections: [
-      { title: 'Use Cases', content: 'Touchscreen quizzes, prize wheels, AR games, leaderboard challenges, and team competitions.' },
+      { title: 'Choosing a game for your stall', content: 'Use a short quiz to introduce a product, a prize wheel for a busy aisle or a leaderboard for repeat visits. If you want follow-up leads, include an optional sign-up after the game.' },
+      { title: 'Applications', content: 'Touchscreen quizzes, prize wheels, AR games, leaderboard challenges, and team competitions.' },
       { title: 'Impact', content: 'Increases dwell time, captures leads, and creates memorable brand interactions.' },
     ],
     highlights: ['Touchscreen games', 'Leaderboards', 'Prize mechanics', 'Lead integration', 'Brand customisation'],

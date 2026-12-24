@@ -117,12 +117,12 @@ export function createPageMetadata({
   const mergedKeywords = [...new Set([...siteConfig.defaultKeywords, ...keywords])]
 
   const brandSuffix = ` | ${siteConfig.shortName}`
-  const ogTitle = title.endsWith(brandSuffix) || title.includes('| Nebuloid')
+  const pageTitle = title.endsWith(brandSuffix) || title.includes('| Nebuloid')
     ? title
     : `${title}${brandSuffix}`
 
   return {
-    title,
+    title: { absolute: pageTitle },
     description,
     keywords: mergedKeywords,
     alternates: {
@@ -132,7 +132,7 @@ export function createPageMetadata({
       },
     },
     openGraph: {
-      title: ogTitle,
+      title: pageTitle,
       description,
       url,
       siteName: siteConfig.name,
@@ -156,7 +156,7 @@ export function createPageMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: ogTitle,
+      title: pageTitle,
       description,
       images: [ogImage],
     },

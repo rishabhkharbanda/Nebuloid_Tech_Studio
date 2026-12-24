@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
-import { FormEvent, useState } from 'react'
+import { FormEvent, useRef, useState } from 'react'
 import { SectionReveal } from '@/components/site/section-reveal'
 import { MagneticButton } from '@/components/site/magnetic-button'
 import { Input } from '@/components/ui/input'
@@ -65,6 +65,8 @@ const budgetRanges = [
   '₹15–50 Lakh',
   '₹50 Lakh – ₹1 Crore',
   'Above ₹1 Crore',
+  'USD — specify in message',
+  'AED — specify in message',
   'Prefer not to say',
 ] as const
 
@@ -89,17 +91,45 @@ const industryOptions: string[] = [
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
+function recordAcceptance(market: string) {
+  // GA4's existing lead rules also count page views. Keep this signal independent.
+  const params = {
+    send_to: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || 'G-BYJ6D14KLM',
+    event_market: market,
+  }
+  try {
+    if (window.gtag) {
+      window.gtag('event', 'contact_request_accepted', params)
+    } else {
+      // GTM's Google tag consumes gtag commands as Arguments objects.
+      const queue = (window.dataLayer ??= [])
+      function enqueue(...args: unknown[]) {
+        if (args.length) queue.push(arguments) // eslint-disable-line prefer-rest-params
+      }
+      enqueue('event', 'contact_request_accepted', params)
+    }
+  } catch {
+    // An analytics blocker must never cause a visitor to retry a successful request.
+  }
+}
+
 export function ContactSection() {
+  const pending = useRef(false)
   const [status, setStatus] = useState<FormStatus>('idle')
   const [feedback, setFeedback] = useState('')
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (pending.current) return
+    pending.current = true
     setStatus('submitting')
     setFeedback('')
 
     const form = event.currentTarget
     const data = new FormData(form)
+    const query = new URLSearchParams(window.location.search).get('market')
+    const market = query === 'usa' || query === 'dubai' ? query : 'unspecified'
+    const message = String(data.get('message') ?? '').trim()
 
     try {
       const response = await fetch('/api/contact', {
@@ -113,7 +143,9 @@ export function ContactSection() {
           industry: data.get('industry'),
           budget: data.get('budget'),
           timeline: data.get('timeline'),
-          message: data.get('message'),
+          message: message && market !== 'unspecified'
+            ? `[Event market: ${market === 'usa' ? 'USA' : 'Dubai'}]\n${message}`
+            : message,
         }),
       })
 
@@ -128,9 +160,12 @@ export function ContactSection() {
       setStatus('success')
       setFeedback(result.message || 'Thank you. Nebuloid will respond within one business day.')
       form.reset()
+      recordAcceptance(market)
     } catch {
       setStatus('error')
       setFeedback('Unable to submit right now. Please try again.')
+    } finally {
+      pending.current = false
     }
   }
 

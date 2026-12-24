@@ -42,7 +42,7 @@ export function GeoDetailExtras({
 }) {
   return (
     <div className="content-grid section-padding pt-0 pb-32">
-      <Section title={`What is ${serviceName}?`}>
+      <Section title={`About ${serviceName}`}>
         <p>{geo.whatIsIt}</p>
       </Section>
 
@@ -66,7 +66,7 @@ export function GeoDetailExtras({
         <p>{geo.industries.join(' · ')}</p>
       </Section>
 
-      <Section title="Use cases">
+      <Section title="Where to use it">
         <BulletList items={geo.useCases} />
       </Section>
 

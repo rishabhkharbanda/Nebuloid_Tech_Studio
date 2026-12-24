@@ -11,9 +11,9 @@ import { createPageMetadata, getFaqSchema } from '@/lib/seo'
 import { faqs } from '@/lib/site-data'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Digital Experience & Event Technology Studio in India',
+  title: 'Event Technology Company in India',
   description:
-    'Nebuloid Tech Studio builds interactive visitor experiences, AI-powered event activations, touchscreen kiosks, and digital platforms worldwide.',
+    'Plan a corporate event or exhibition in India with Nebuloid Tech Studio. Explore AI photo booths, interactive games, touchscreen kiosks and QR check-in.',
   path: '/',
   keywords: [
     'digital experience studio India',

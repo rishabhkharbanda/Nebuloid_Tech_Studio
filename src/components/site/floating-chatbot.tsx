@@ -304,7 +304,7 @@ export function FloatingChatbot() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
-          'fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 z-[80] inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#d4af37]/35 text-[#d4af37] shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-[#d4af37]/60 sm:right-6',
+          'sm:fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 z-[80] inline-flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-[#d4af37]/35 text-[#d4af37] shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-[#d4af37]/60 sm:right-6',
           isDay ? 'bg-[#f4f0e7]/95' : 'bg-[#111111]/90',
         )}
         aria-label={open ? 'Close AI chat' : 'Open AI chat'}

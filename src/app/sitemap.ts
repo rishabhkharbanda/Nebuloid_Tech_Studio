@@ -1,14 +1,16 @@
+import { marketPages } from '@/lib/market-pages'
+import { solutions } from '@/lib/event-solutions'
 import type { MetadataRoute } from 'next'
 import {
-  getAllBlogSlugs,
-  getAllDigitalProjectSlugs,
+  getAllDigitalProjectSlugsSync,
   getAllIndustrySlugs,
   getAllProjectSlugs,
-  getAllServiceSlugs,
+  getAllServiceSlugsSync,
   getAllTechnologySlugs,
   getBlogPostsForListing,
 } from '@/lib/content'
-import { resolveAllLocationLandingSlugs } from '@/lib/location-landings'
+import { listDigitalCardsCms, listExperienceServicesCms, listLocationLandingsCms } from '@/lib/cms/queries'
+import { getAllLocationLandingSlugs } from '@/lib/location-landings'
 import { absoluteUrl } from '@/lib/seo'
 
 const staticRoutes: MetadataRoute.Sitemap = [
@@ -29,62 +31,91 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: absoluteUrl('/terms'), changeFrequency: 'yearly', priority: 0.3 },
 ]
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const fallbackDate = new Date()
-  const [blogSlugs, digitalSlugs, blogPosts, locationSlugs, serviceSlugs] = await Promise.all([
-    getAllBlogSlugs(),
-    getAllDigitalProjectSlugs(),
-    getBlogPostsForListing(),
-    resolveAllLocationLandingSlugs(),
-    getAllServiceSlugs(),
-  ])
-  const blogDates = new Map(
-    blogPosts.map((post) => [
-      post.slug,
-      new Date(post.dateModified || post.datePublished || fallbackDate),
-    ]),
-  )
+type SitemapRecord = {
+  slug: string
+  robotsIndex?: boolean | null
+  canonicalPath?: string | null
+}
 
+function isIndexable(path: string, record: SitemapRecord) {
+  return record.robotsIndex !== false && (!record.canonicalPath || record.canonicalPath === path)
+}
+
+// A published CMS override can also remove a static URL from the sitemap.
+function indexableSlugs(prefix: string, defaults: string[], records: SitemapRecord[]) {
+  const slugs = new Set(defaults)
+  for (const record of records) {
+    if (isIndexable(prefix + record.slug, record)) slugs.add(record.slug)
+    else slugs.delete(record.slug)
+  }
+  return Array.from(slugs)
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [digital, blogPosts, locations, services] = await Promise.all([
+    listDigitalCardsCms(false),
+    getBlogPostsForListing(),
+    listLocationLandingsCms(),
+    listExperienceServicesCms(false),
+  ])
+  const digitalSlugs = indexableSlugs('/digital-experiences/', getAllDigitalProjectSlugsSync(), digital)
+  const locationSlugs = indexableSlugs(
+    '/',
+    getAllLocationLandingSlugs(),
+    locations.filter((row) => row.status === 'published'),
+  )
+  const serviceSlugs = indexableSlugs(
+    '/experiences/',
+    [...getAllServiceSlugsSync(), ...getAllProjectSlugs()],
+    services,
+  )
   const dynamicRoutes: MetadataRoute.Sitemap = [
-    ...getAllProjectSlugs().map((slug) => ({
-      url: absoluteUrl(`/experiences/${slug}`),
-      lastModified: fallbackDate,
+    { url: absoluteUrl('/event-solutions'), changeFrequency: 'monthly', priority: 0.85 },
+    ...marketPages.map(({ market, slug }) => ({
+      url: absoluteUrl('/' + market + '/' + slug),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+    ...solutions.map(({ slug }) => ({
+      url: absoluteUrl(`/event-solutions/${slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
     ...digitalSlugs.map((slug) => ({
       url: absoluteUrl(`/digital-experiences/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     })),
     ...serviceSlugs.map((slug) => ({
       url: absoluteUrl(`/experiences/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     })),
-    ...blogSlugs.map((slug) => ({
-      url: absoluteUrl(`/insights/${slug}`),
-      lastModified: blogDates.get(slug) || fallbackDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.75,
-    })),
+    ...blogPosts.flatMap((post) => {
+      const path = `/insights/${post.slug}`
+      if (!isIndexable(path, post)) {
+        return []
+      }
+      const date = post.dateModified || post.datePublished
+      return [{
+        url: absoluteUrl(path),
+        ...(date && Number.isFinite(Date.parse(date)) ? { lastModified: new Date(date) } : {}),
+        changeFrequency: 'weekly' as const,
+        priority: 0.75,
+      }]
+    }),
     ...getAllIndustrySlugs().map((slug) => ({
       url: absoluteUrl(`/industries/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.75,
     })),
     ...getAllTechnologySlugs().map((slug) => ({
       url: absoluteUrl(`/technology/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.75,
     })),
     ...locationSlugs.map((slug) => ({
       url: absoluteUrl(`/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),

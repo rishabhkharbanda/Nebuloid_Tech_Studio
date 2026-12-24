@@ -95,7 +95,7 @@ export default async function LocationLandingPage({ params }: PageProps) {
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#F1E9DB]/70">{page.heroIntro}</p>
 
-        <Section title={`What is ${page.serviceLabel}?`}>
+        <Section title={`About ${page.serviceLabel}`}>
           <p>{page.whatIsIt}</p>
         </Section>
 
