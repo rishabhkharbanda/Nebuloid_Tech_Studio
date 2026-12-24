@@ -28,9 +28,9 @@ export const locationLandings: LocationLanding[] = [
   {
     slug: 'ai-photo-booth-delhi',
     title: 'AI Photo Booth in Delhi',
-    metaTitle: 'AI Photo Booth Delhi | Event AI Activations',
+    metaTitle: 'AI Photo Booth for Events in Delhi NCR',
     metaDescription:
-      'Deploy branded AI photo booths for Delhi corporate events, expos, and brand activations. Instant themed outputs, on-site engagement, and unified event tech.',
+      'Plan an AI photo booth for a Delhi NCR exhibition or corporate event. Explore custom themes, QR photo delivery and on-site support. Request a quote.',
     focusKeyword: 'AI Photo Booth Delhi',
     city: 'Delhi',
     serviceLabel: 'AI Photo Booth',
@@ -71,12 +71,17 @@ export const locationLandings: LocationLanding[] = [
     ],
     faqs: [
       {
+        question: 'What affects the cost of an AI photo booth in Delhi NCR?',
+        answer:
+          'The quote depends on event hours, guest numbers, custom themes and the number of booths. Share your venue, dates and busiest arrival window so we can plan staffing and equipment.',
+      },
+      {
         question: 'Can you customize AI themes for our Delhi event brand?',
         answer:
           'Yes. Themes, prompts, overlays, and delivery UX are designed around your brand guidelines and event narrative.',
       },
       {
-        question: 'How much setup time does an AI photo booth need?',
+        question: 'How far ahead should I book an AI photo booth?',
         answer:
           'Most deployments are planned 3–6 weeks ahead for creative, testing, and on-site rehearsal, depending on complexity.',
       },
@@ -85,8 +90,9 @@ export const locationLandings: LocationLanding[] = [
       'If you need an AI photo booth in Delhi that feels premium, branded, and operationally reliable, Nebuloid builds the full activation — not just rented hardware.',
     relatedPaths: [
       { label: 'AI Photo Booth technology', href: '/technology/ai-photo-booths' },
-      { label: 'AI-powered experiences', href: '/solutions/ai-powered-experiences' },
-      { label: 'Contact Nebuloid', href: '/contact' },
+      { label: 'AI-powered experiences', href: '/experiences/ai-powered-experiences' },
+      { label: 'See AI portraits at FILBo', href: '/digital-experiences/national-book-trust-filbo' },
+      { label: 'Request a Delhi NCR photo booth quote', href: '/contact' },
     ],
   },
   {
@@ -149,7 +155,7 @@ export const locationLandings: LocationLanding[] = [
       'Choose Nebuloid for AI photo booth activations in Mumbai when brand fidelity and operational reliability matter as much as the wow moment.',
     relatedPaths: [
       { label: 'Digital experiences', href: '/digital-experiences' },
-      { label: 'AI-powered experiences', href: '/solutions/ai-powered-experiences' },
+      { label: 'AI-powered experiences', href: '/experiences/ai-powered-experiences' },
       { label: 'Contact', href: '/contact' },
     ],
   },
@@ -277,7 +283,7 @@ export const locationLandings: LocationLanding[] = [
       'For Delhi organizers seeking memorable digital experiences, Nebuloid builds cohesive visitor technology — not disconnected gadgets.',
     relatedPaths: [
       { label: 'Digital experiences portfolio', href: '/digital-experiences' },
-      { label: 'Interactive installations', href: '/solutions/interactive-installations' },
+      { label: 'Interactive installations', href: '/experiences/interactive-installations' },
       { label: 'Contact', href: '/contact' },
     ],
   },
@@ -340,7 +346,7 @@ export const locationLandings: LocationLanding[] = [
       'Interactive kiosks across India work best when software, content, and operations are designed together — exactly how Nebuloid delivers.',
     relatedPaths: [
       { label: 'Touchscreen kiosks', href: '/technology/touchscreen-kiosks' },
-      { label: 'Registration & guest journey', href: '/solutions/registration-guest-journey' },
+      { label: 'Registration & guest journey', href: '/experiences/registration-guest-journey' },
       { label: 'Contact', href: '/contact' },
     ],
   },

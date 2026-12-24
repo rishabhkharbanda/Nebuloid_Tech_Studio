@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
 import {
-  getAllBlogSlugs,
   getAllDigitalProjectSlugs,
   getAllIndustrySlugs,
   getAllProjectSlugs,
@@ -30,61 +29,53 @@ const staticRoutes: MetadataRoute.Sitemap = [
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const fallbackDate = new Date()
-  const [blogSlugs, digitalSlugs, blogPosts, locationSlugs, serviceSlugs] = await Promise.all([
-    getAllBlogSlugs(),
+  const [digitalSlugs, blogPosts, locationSlugs, serviceSlugs] = await Promise.all([
     getAllDigitalProjectSlugs(),
     getBlogPostsForListing(),
     resolveAllLocationLandingSlugs(),
     getAllServiceSlugs(),
   ])
-  const blogDates = new Map(
-    blogPosts.map((post) => [
-      post.slug,
-      new Date(post.dateModified || post.datePublished || fallbackDate),
-    ]),
-  )
-
   const dynamicRoutes: MetadataRoute.Sitemap = [
     ...getAllProjectSlugs().map((slug) => ({
       url: absoluteUrl(`/experiences/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
     ...digitalSlugs.map((slug) => ({
       url: absoluteUrl(`/digital-experiences/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     })),
     ...serviceSlugs.map((slug) => ({
       url: absoluteUrl(`/experiences/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     })),
-    ...blogSlugs.map((slug) => ({
-      url: absoluteUrl(`/insights/${slug}`),
-      lastModified: blogDates.get(slug) || fallbackDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.75,
-    })),
+    ...blogPosts.flatMap((post) => {
+      const path = `/insights/${post.slug}`
+      if (post.robotsIndex === false || (post.canonicalPath && post.canonicalPath !== path)) {
+        return []
+      }
+      const date = post.dateModified || post.datePublished
+      return [{
+        url: absoluteUrl(path),
+        ...(date && Number.isFinite(Date.parse(date)) ? { lastModified: new Date(date) } : {}),
+        changeFrequency: 'weekly' as const,
+        priority: 0.75,
+      }]
+    }),
     ...getAllIndustrySlugs().map((slug) => ({
       url: absoluteUrl(`/industries/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.75,
     })),
     ...getAllTechnologySlugs().map((slug) => ({
       url: absoluteUrl(`/technology/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.75,
     })),
     ...locationSlugs.map((slug) => ({
       url: absoluteUrl(`/${slug}`),
-      lastModified: fallbackDate,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),

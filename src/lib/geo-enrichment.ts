@@ -335,7 +335,7 @@ export const serviceGeoBySlug: Record<string, GeoEnrichment> = {
       relatedLinks: [
         { label: 'Live dashboards', href: '/technology/live-dashboards' },
         { label: 'Lead capture', href: '/technology/lead-capture' },
-        { label: 'Solutions overview', href: '/solutions' },
+        { label: 'Solutions overview', href: '/experiences' },
         { label: 'Contact', href: '/contact' },
       ],
     },
@@ -385,7 +385,8 @@ export const technologyGeoBySlug: Record<string, GeoEnrichment> = {
       conclusion:
         'AI photo booths are among the highest-engagement activations at modern events. Nebuloid designs them as brand systems, not gadgets.',
       relatedLinks: [
-        { label: 'AI-powered experiences', href: '/solutions/ai-powered-experiences' },
+        { label: 'AI portraits at FILBo', href: '/digital-experiences/national-book-trust-filbo' },
+        { label: 'AI-powered experiences', href: '/experiences/ai-powered-experiences' },
         { label: 'AI Photo Booth Delhi', href: '/ai-photo-booth-delhi' },
         { label: 'AI Photo Booth Mumbai', href: '/ai-photo-booth-mumbai' },
         { label: 'AI Photo Booth Bangalore', href: '/ai-photo-booth-bangalore' },
@@ -434,9 +435,10 @@ export const technologyGeoBySlug: Record<string, GeoEnrichment> = {
       conclusion:
         'Interactive kiosks turn venue space into a guided digital experience. Nebuloid builds them for clarity, durability, and brand impact.',
       relatedLinks: [
+        { label: 'Touchscreen storytelling at BharatTex', href: '/digital-experiences/bharattex' },
         { label: 'Interactive kiosk India', href: '/interactive-kiosk-india' },
-        { label: 'Interactive installations', href: '/solutions/interactive-installations' },
-        { label: 'Registration journey', href: '/solutions/registration-guest-journey' },
+        { label: 'Interactive installations', href: '/experiences/interactive-installations' },
+        { label: 'Registration journey', href: '/experiences/registration-guest-journey' },
         { label: 'Contact', href: '/contact' },
       ],
     },
@@ -485,7 +487,7 @@ export function getTechnologyGeoOrFallback(
     whyChooseUs: sharedWhy,
     faqs: [
       {
-        question: `What is ${title}?`,
+        question: `How does Nebuloid use ${title} at events?`,
         answer: intro,
       },
       {
@@ -496,8 +498,15 @@ export function getTechnologyGeoOrFallback(
     ],
     conclusion: `${title} is most effective when creative, technology, and operations work as one system — the Nebuloid approach to event experiences.`,
     relatedLinks: [
+      ...(slug === 'interactive-games'
+        ? [
+            { label: 'Pedal-power racing game', href: '/experiences/pedal-power-racing-game' },
+            { label: 'Giant memory match wall', href: '/experiences/giant-memory-match-wall' },
+            { label: 'Visitor lead capture', href: '/technology/lead-capture' },
+          ]
+        : []),
       { label: 'All technology', href: '/technology' },
-      { label: 'Solutions', href: '/solutions' },
+      { label: 'Solutions', href: '/experiences' },
       { label: 'Digital experiences', href: '/digital-experiences' },
       { label: 'Contact', href: '/contact' },
     ],

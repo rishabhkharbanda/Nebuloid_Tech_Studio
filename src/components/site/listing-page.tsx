@@ -38,7 +38,7 @@ export function ListingPage({ label, title, description, items }: ListingPagePro
               key={item.href}
               className="group relative grid gap-8 py-10 transition-colors hover:bg-white/[0.02] md:grid-cols-12 md:items-center md:py-12"
             >
-              <StretchLink href={item.href} label={`Open ${item.category} page`} />
+              <StretchLink href={item.href} label={`Explore ${item.title}`} />
               {item.image ? (
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 md:col-span-4">
                   <Image

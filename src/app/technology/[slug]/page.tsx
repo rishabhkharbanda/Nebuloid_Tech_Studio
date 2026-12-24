@@ -13,6 +13,13 @@ import {
   getServiceSchema,
 } from '@/lib/seo'
 
+const searchTitles: Record<string, string> = {
+  'ai-photo-booths': 'AI Photo Booths for Corporate Events in India',
+  'interactive-games': 'Interactive Games for Exhibition Stalls',
+  'touchscreen-kiosks': 'Touchscreen Kiosks for Exhibitions and Events',
+  'qr-check-in-systems': 'QR Code Check-in for Events and Conferences',
+}
+
 type PageProps = {
   params: Promise<{ slug: string }>
 }
@@ -27,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!technology) return { title: 'Technology Not Found' }
 
   return createPageMetadata({
-    title: technology.title,
+    title: searchTitles[slug] ?? technology.title,
     description: technology.intro,
     path: `/technology/${slug}`,
     image: technology.image,
@@ -35,8 +42,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       technology.title.toLowerCase(),
       'event technology',
       'corporate event systems',
-      'AI photo booth',
-      'interactive kiosks',
     ],
   })
 }
