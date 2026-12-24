@@ -115,8 +115,8 @@ function RouteNavbar({ pathname }: { pathname: string }) {
             <BrandLogo priority />
           </Link>
 
-          {/* Desktop nav stays optically centered, independent of left/right control widths */}
-          <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-7 xl:gap-8 lg:flex">
+          {/* Keep links in the flex row until there is enough room to center them independently. */}
+          <nav className="hidden items-center gap-6 lg:flex xl:absolute xl:left-1/2 xl:top-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2 xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
