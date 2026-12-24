@@ -360,6 +360,53 @@ export function getAllLocationLandingSlugs() {
   return locationLandings.map((item) => item.slug)
 }
 
+// Older installations seeded this page before the updated Delhi copy shipped.
+// Replace only recognised defaults. Custom CMS copy and indexing settings win.
+function refreshSeededLanding(page: LocationLanding): LocationLanding {
+  const defaults = getLocationLandingBySlug(page.slug)
+  if (!defaults) return page
+
+  const relatedPaths = page.relatedPaths.map((link) => ({
+    ...link,
+    href: link.href.replace(/^\/solutions(?=\/|$)/, '/experiences'),
+  }))
+  if (page.slug !== 'ai-photo-booth-delhi') return { ...page, relatedPaths }
+
+  const legacyTitle = 'AI Photo Booth Delhi | Event AI Activations'
+  const legacyDescription =
+    'Deploy branded AI photo booths for Delhi corporate events, expos, and brand activations. Instant themed outputs, on-site engagement, and unified event tech.'
+  const booking = defaults.faqs.find((faq) => faq.question.startsWith('How far ahead'))
+  const pricing = defaults.faqs.find((faq) => faq.question.startsWith('What affects the cost'))
+  const legacyBooking = page.faqs.find((faq) =>
+    faq.question === 'How much setup time does an AI photo booth need?' &&
+    faq.answer === booking?.answer
+  )
+  const faqs = page.faqs.map((faq) => faq === legacyBooking && booking ? booking : faq)
+  if (legacyBooking && pricing && !faqs.some((faq) => /cost|pric|quote|budget/i.test(faq.question))) {
+    faqs.unshift(pricing)
+  }
+
+  const contact = relatedPaths.findIndex((link) =>
+    link.href === '/contact' && link.label === 'Contact Nebuloid'
+  )
+  const quote = defaults.relatedPaths.find((link) => link.href === '/contact')
+  const project = defaults.relatedPaths.find((link) => link.href.startsWith('/digital-experiences/'))
+  if (contact >= 0 && quote) {
+    relatedPaths[contact] = quote
+    if (project && !relatedPaths.some((link) => link.href === project.href)) {
+      relatedPaths.splice(contact, 0, project)
+    }
+  }
+
+  return {
+    ...page,
+    metaTitle: page.metaTitle === legacyTitle ? defaults.metaTitle : page.metaTitle,
+    metaDescription: page.metaDescription === legacyDescription ? defaults.metaDescription : page.metaDescription,
+    faqs,
+    relatedPaths,
+  }
+}
+
 /** Prefer published CMS rows, then static fallbacks. */
 export async function resolveLocationLandingBySlug(slug: string) {
   try {
@@ -367,7 +414,7 @@ export async function resolveLocationLandingBySlug(slug: string) {
       await import('@/lib/cms/queries')
     if (cmsEnabled()) {
       const row = await getPublishedLocationLandingBySlug(slug)
-      if (row) return mapCmsLocationToPublic(row)
+      if (row) return refreshSeededLanding(mapCmsLocationToPublic(row))
     }
   } catch {
     // Fall through to static content.
