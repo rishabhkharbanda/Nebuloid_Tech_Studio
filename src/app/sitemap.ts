@@ -1,3 +1,4 @@
+import { solutions } from '@/lib/event-solutions'
 import type { MetadataRoute } from 'next'
 import {
   getAllDigitalProjectSlugsSync,
@@ -68,6 +69,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     services,
   )
   const dynamicRoutes: MetadataRoute.Sitemap = [
+    { url: absoluteUrl('/event-solutions'), changeFrequency: 'monthly', priority: 0.85 },
+    ...solutions.map(({ slug }) => ({
+      url: absoluteUrl(`/event-solutions/${slug}`),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     ...digitalSlugs.map((slug) => ({
       url: absoluteUrl(`/digital-experiences/${slug}`),
       changeFrequency: 'monthly' as const,

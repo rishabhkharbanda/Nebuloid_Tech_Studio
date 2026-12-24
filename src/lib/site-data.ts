@@ -600,6 +600,7 @@ export const contactDetails = {
 
 export const footerLinks = [
   { label: 'Home', href: '/' },
+  { label: 'Event solutions', href: '/event-solutions' },
   { label: 'Experiences We Offer', href: '/experiences' },
   { label: 'Our Work', href: '/digital-experiences' },
   { label: 'Blogs', href: '/insights' },

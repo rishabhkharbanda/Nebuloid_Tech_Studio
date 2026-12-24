@@ -1,3 +1,4 @@
+import { findSolution } from '@/lib/event-solutions'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { DetailLayout } from '@/components/site/detail-layout'
@@ -18,6 +19,17 @@ const searchTitles: Record<string, string> = {
   'interactive-games': 'Interactive Games for Exhibition Stalls',
   'touchscreen-kiosks': 'Touchscreen Kiosks for Exhibitions and Events',
   'qr-check-in-systems': 'QR Code Check-in for Events and Conferences',
+}
+
+const planningPages: Record<string, string> = {
+  'interactive-games': 'interactive-games-for-exhibitions',
+  'touchscreen-kiosks': 'touch-screen-kiosk-rental-delhi',
+  'qr-check-in-systems': 'event-registration-india',
+  'ai-photo-booths': 'ai-photo-booth-vs-360',
+  'led-wall-content': 'interactive-led-wall',
+  'venue-navigation': 'trade-shows',
+  'live-dashboards': 'event-gamification',
+  'lead-capture': 'exhibition-stall-engagement',
 }
 
 type PageProps = {
@@ -50,6 +62,7 @@ export default async function TechnologyDetailPage({ params }: PageProps) {
   const { slug } = await params
   const technology = getTechnologyBySlug(slug)
   if (!technology) notFound()
+  const guide = findSolution(planningPages[slug])
   const geo = getTechnologyGeoOrFallback(
     slug,
     technology.title,
@@ -86,7 +99,13 @@ export default async function TechnologyDetailPage({ params }: PageProps) {
         sections={technology.sections}
         highlights={technology.highlights}
       />
-      <GeoDetailExtras serviceName={technology.title} geo={geo} />
+      <GeoDetailExtras serviceName={technology.title} geo={guide ? {
+        ...geo,
+        relatedLinks: [
+          { label: guide.title, href: `/event-solutions/${guide.slug}` },
+          ...geo.relatedLinks,
+        ],
+      } : geo} />
     </PageShell>
   )
 }

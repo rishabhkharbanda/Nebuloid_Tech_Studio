@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { JsonLd } from '@/components/site/json-ld'
 import { DigitalSolutionsSection } from '@/components/site/digital-solutions-section'
@@ -71,6 +72,11 @@ export default async function ExperiencesIndexPage() {
           }),
         ]}
       />
+      <div className="content-grid px-6 pt-6 md:px-10 lg:px-16">
+        <Link href="/event-solutions" className="inline-block py-3 underline underline-offset-4">
+          Browse event solutions by industry, format and venue →
+        </Link>
+      </div>
       <ListingPage
         label="Experiences We Offer"
         title="Capabilities that power complete event ecosystems."
