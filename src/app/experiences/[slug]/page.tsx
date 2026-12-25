@@ -1,3 +1,4 @@
+import { PavilionExample } from '@/components/site/pavilion-example'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { DetailLayout } from '@/components/site/detail-layout'
@@ -102,6 +103,7 @@ export default async function ExperiencePage({ params }: PageProps) {
           highlights={service.highlights}
           meta={[...service.tags]}
         />
+        <PavilionExample slug={slug} />
         {geo ? <GeoDetailExtras serviceName={service.title} geo={geo} /> : null}
       </PageShell>
     )
@@ -130,6 +132,7 @@ export default async function ExperiencePage({ params }: PageProps) {
         highlights={project.highlights}
         meta={project.tech.split(' · ')}
       />
+      <PavilionExample slug={slug} />
     </PageShell>
   )
 }
