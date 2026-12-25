@@ -1,10 +1,15 @@
-export const markets = { usa: 'United States', dubai: 'Dubai' } as const
+import { regionalGuides } from './regional-guides'
+
+export const markets = { usa: 'United States', dubai: 'Dubai', india: 'India' } as const
 export type Market = keyof typeof markets
-export const marketPages: {
+export type MarketPage = {
   market: Market
   slug: string
   title: string
   image: string
+  imageAlt?: string
+  steps?: { name: string; text: string }[]
+  resource?: { label: string; href: string }
   intro: string
   heading: string
   example: string
@@ -13,7 +18,9 @@ export const marketPages: {
   answer: string
   related: string
   source?: string
-}[] = [
+}
+
+export const marketPages: MarketPage[] = [
   {
     market: "usa",
     slug: "trade-show-technology",
@@ -357,5 +364,6 @@ export const marketPages: {
     answer: "Use an isolated sandbox with test credentials and synthetic data. Disable live payment endpoints, label the screen as a demo and reset the sample basket after every session.",
     related: "interactive-kiosks",
     source: "https://www.terrapinn.com/exhibition/seamless-middle-east/venue.stm"
-  }
+  },
+  ...regionalGuides,
 ]
