@@ -1,11 +1,19 @@
 import type { Solution } from './event-solutions'
 
+// Photos are stored locally. The filename identifies the source at https://www.pexels.com/photo/{id}/
+// https://www.pexels.com/license/
 export const activationBriefs: Solution[] = [
   {
     "slug": "pop-up-brand-activations",
     "title": "Pop-Up Brand Activations for Retail and Events",
+    "seoTitle": "Pop-Up Brand Activations",
     "group": "Activation briefs",
-    "image": "/assets/site-content/event-branding-creative-production.jpg",
+    "image": "/assets/blog/pexels-2861655.jpg",
+    "imageAlt": "Shopfronts and escalators around a shopping centre atrium",
+    "imageSize": {
+      "width": 1280,
+      "height": 720
+    },
     "intro": "Plan an interactive pop-up store with a short product trial, a clear route through the space and a way to measure what visitors do next.",
     "heading": "Turn a passing visit into a product trial",
     "example": "Imagine a skincare brand running a weekend pop-up inside a Dubai mall. A shopper chooses a routine on a tablet, tests the suggested texture at a staffed counter and scans a code to keep the product list. Keep the sample counter beyond the entrance so people browsing the screen can step aside without blocking the aisle.",
@@ -40,8 +48,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "product-launch-events",
     "title": "Tech Product Launch Events and Interactive Demos",
+    "seoTitle": "Tech Product Launch Events",
     "group": "Activation briefs",
-    "image": "/assets/site-content/led-wall-content.webp",
+    "image": "/assets/blog/pexels-29708258.jpg",
+    "imageAlt": "Presenter demonstrating a product on a large stage screen",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
     "intro": "Design a product launch activation that takes an audience from the stage reveal to a hands-on test, then routes interested buyers to the right specialist.",
     "heading": "Let the audience test the claim",
     "example": "For a new warehouse scanner, show one damaged label during the reveal. At the demo desk, invite visitors to scan a second label and compare the result with the existing workflow. Offer a technical review for operations buyers and a rollout discussion for procurement. Record which next step each visitor chooses.",
@@ -76,9 +90,15 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "in-store-activations",
     "title": "In-Store Brand Activations and Interactive Retail Displays",
+    "seoTitle": "In-Store Brand Activations",
     "group": "Activation briefs",
-    "image": "/assets/digital-experiences/bharattex/5f-vision.jpg",
-    "intro": "Compare retail activation technology for product shelves, demonstration counters and point-of-sale activations. Plan what shoppers see when they handle a product.",
+    "image": "/assets/blog/pexels-5699208.jpg",
+    "imageAlt": "Shopper testing headphones at a retail counter",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
+    "intro": "Compare retail activation technology for shelves, demo counters and point-of-sale activations. Plan a store trial and track sales of featured products.",
     "heading": "Give two similar products a fair comparison",
     "example": "A shopper lifts a running shoe and sees its intended terrain on a nearby screen. Lifting a second shoe brings up a side-by-side view of grip, cushioning and fit. When both shoes return to the shelf, clear the comparison. Leave space for customers who want to pick up a box without starting a guided demo.",
     "comparison": "Select the trigger for the display",
@@ -112,8 +132,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "indoor-event-wayfinding",
     "title": "Indoor Event Navigation and Venue Wayfinding Software",
+    "seoTitle": "Indoor Event Wayfinding",
     "group": "Activation briefs",
-    "image": "/assets/site-content/touchscreen-kiosk.webp",
+    "image": "/assets/blog/pexels-2767756.jpg",
+    "imageAlt": "Information display in a multi-level shopping centre",
+    "imageSize": {
+      "width": 1280,
+      "height": 848
+    },
     "intro": "Choose an interactive event map, a venue wayfinding app or a fixed directory for a conference centre with multiple halls, floors and entrances.",
     "heading": "Give directions from a known starting point",
     "example": "At a convention centre, scan a different code at each entrance to open the same floor plan with the correct starting marker. A delegate searching for Studio B should see the next landmark, the lift option and the floor number. Offer a text route alongside the map. A fixed entrance code can establish the starting point without continuous location tracking.",
@@ -148,8 +174,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "badge-printing",
     "title": "Onsite Badge Printing for Conferences and Exhibitions",
+    "seoTitle": "Onsite Event Badge Printing",
     "group": "Activation briefs",
-    "image": "/assets/site-content/registration-guest-journey.jpg",
+    "image": "/assets/blog/pexels-7648472.jpg",
+    "imageAlt": "Event staff arranging badges and lanyards",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
     "intro": "Plan event badge printing software, kiosk layouts and reprint controls for conference arrivals. Compare preprinted badges with on-demand printing at check-in.",
     "heading": "Test the queue from scan to handover",
     "example": "For a conference in Delhi or Dubai, give the desk team sample registrations with long names, multiple scripts and different access categories. Scan the pass, confirm the spelling, print and inspect the badge before handing it over. Send corrections to a separate desk so a name edit cannot stall the main line.",
@@ -184,8 +216,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "exhibition-footfall",
     "title": "Exhibition Footfall Tracking and Booth Analytics",
+    "seoTitle": "Exhibition Footfall Tracking",
     "group": "Activation briefs",
-    "image": "/assets/digital-experiences/bharattex/5f-vision.jpg",
+    "image": "/assets/blog/pexels-35138560.jpg",
+    "imageAlt": "View from above of visitors moving between exhibition stands",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
     "intro": "Plan a trade show booth traffic counter, identify busy periods and decide when an event heat map adds useful information to a visitor count.",
     "heading": "Separate aisle traffic from visits",
     "example": "Draw a boundary along the front of the stand. Count passers-by separately from people who cross that line. If 600 people pass and 90 enter during the same hour, the entry rate is 15%. If 27 visitors then complete a demo, report a 30% visit-to-demo rate. Neither calculation measures unique buyers unless you can reliably remove repeats.",
@@ -220,9 +258,15 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "sponsor-activations",
     "title": "Interactive Sponsor Activation Ideas for Events",
+    "seoTitle": "Sponsor Activation Ideas",
     "group": "Activation briefs",
-    "image": "/assets/site-content/event-branding-creative-production.jpg",
-    "intro": "Give conference sponsors a useful interaction with delegates. Compare a product challenge, a live audience question and a branded takeaway by the outcome each can measure.",
+    "image": "/assets/blog/pexels-8761562.jpg",
+    "imageAlt": "Conference guests talking at a networking reception",
+    "imageSize": {
+      "width": 1280,
+      "height": 855
+    },
+    "intro": "Explore sponsor activation ideas for conferences. Match live questions, product challenges and meeting invitations to measurable sponsor goals.",
     "heading": "Build the sponsor report before the experience",
     "example": "An energy sponsor wants meetings with facilities managers. Visitors choose a building type and answer two questions about energy use. The screen returns a checklist for that building and offers a separate invitation to book a site review. Put the sponsor name on the checklist so the resource is still useful after the conference.",
     "comparison": "Match the idea to the sponsor objective",
@@ -256,9 +300,15 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "photo-mosaic-wall",
     "title": "Digital Photo Mosaic Walls for Live Events",
+    "seoTitle": "Live Photo Mosaic Walls",
     "group": "Activation briefs",
-    "image": "/assets/site-content/ai-photo-booth.jpg",
-    "intro": "Turn individual portraits into a large brand image. Size a digital photo mosaic around expected participation and plan an end-of-show reveal that works with fewer uploads.",
+    "image": "/assets/blog/pexels-2837651.jpg",
+    "imageAlt": "A collection of instant portraits spread across a table",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
+    "intro": "Size a live photo mosaic wall for your event. Compare printed tiles with a digital reveal and see how to finish the image if fewer guests join.",
     "heading": "Calculate how many photos complete the wall",
     "example": "A 32 by 18 grid has 576 tiles and fits a widescreen display. If 400 guests attend and half contribute one approved photo, plan for 200 guest tiles. Prepare 376 background tiles, or use a 16 by 9 grid with 144 positions and rotate in additional portraits. Check the composite at the farthest viewing position.",
     "comparison": "Choose how the image comes together",
@@ -292,8 +342,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "trade-show-prize-wheel",
     "title": "Digital Prize Wheels for Trade Show Booths",
+    "seoTitle": "Digital Prize Wheels for Trade Shows",
     "group": "Activation briefs",
-    "image": "/assets/site-content/interactive-installations.jpg",
+    "image": "/assets/blog/pexels-10619968.jpg",
+    "imageAlt": "Visitor interacting with a digital display",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
     "intro": "Plan a branded spin-to-win game with a short queue, visible prize rules and a reliable way to reconcile the digital prize wheel with stock at the stand.",
     "heading": "Connect each spin to a useful conversation",
     "example": "At a Las Vegas expo, let visitors choose a product category before they spin. Show a relevant demo invitation alongside the reward and let the host scan a single-use redemption code. Place prize collection beside the game so the next person can begin immediately. Give guests a clear choice about receiving marketing messages.",
@@ -328,8 +384,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "ai-trading-card-booth",
     "title": "AI Trading Card Photo Booths for Sports Events",
+    "seoTitle": "AI Trading Card Photo Booths",
     "group": "Activation briefs",
-    "image": "/assets/digital-experiences/filbo/filbo-hero.jpg",
+    "image": "/assets/briefs/pexels-7783413.jpg",
+    "imageAlt": "Collection of printed sports trading cards",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
     "intro": "Create a custom trading card photo booth brief for a fan zone or team event. Compare a printed sports card, a digital keepsake and a sponsor collection.",
     "heading": "Give each fan a player card",
     "example": "A fan chooses a position, enters a display name and poses against a plain backdrop. A branded layout places the portrait beside a playful stat such as crowd energy. Let the guest correct their name and approve the image before printing. Use fictional team art or assets cleared by the organiser.",
@@ -364,8 +426,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "digital-graffiti-wall",
     "title": "Digital Graffiti Walls for Brand Activations",
+    "seoTitle": "Digital Graffiti Walls",
     "group": "Activation briefs",
-    "image": "/assets/site-content/led-wall-content.webp",
+    "image": "/assets/briefs/pexels-29765595.jpg",
+    "imageAlt": "Artist painting a colourful mural with spray paint",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
     "intro": "Compare a virtual spray wall with a touchscreen mural. Plan the drawing area, moderation process and final artwork for an exhibition or public event.",
     "heading": "Invite the audience to finish a mural",
     "example": "Start with an illustration of a city and leave shopfronts, street signs and rooftops unfinished. Each visitor picks a section and adds a colour or a short message. Save a preview for the moderator before merging it with the public canvas. Keep the original illustration as a separate layer so a reset preserves the base artwork.",
@@ -400,9 +468,15 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "audience-polling",
     "title": "Live Audience Polling and QR Voting for Conferences",
+    "seoTitle": "Live Audience Polling and QR Voting",
     "group": "Activation briefs",
-    "image": "/assets/site-content/led-wall-content.webp",
-    "intro": "Set up live polls for conferences using phones or dedicated voting devices. Decide who can respond, when the results appear and how speakers will use the answers.",
+    "image": "/assets/blog/pexels-28683737.jpg",
+    "imageAlt": "Workshop participants facing a presentation screen",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
+    "intro": "Run live polls for conferences using QR codes, personal links or voting handsets. Plan the voting window and decide when to reveal results.",
     "heading": "Let a vote change the next session",
     "example": "A product specialist has time to demonstrate only one of three workflows. Display a short URL and QR code before the talk. Ask delegates which task costs them the most time. Close voting at the end of the introduction and let the winning answer choose the next demonstration. Keep a prepared tie-breaker.",
     "comparison": "Choose an audience response system",
@@ -436,8 +510,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "rfid-event-activations",
     "title": "RFID Wristbands and Interactive Event Activations",
+    "seoTitle": "RFID Event Activations",
     "group": "Activation briefs",
-    "image": "/assets/site-content/registration-guest-journey.jpg",
+    "image": "/assets/blog/pexels-6627897.jpg",
+    "imageAlt": "Contactless card held above a reader",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
     "intro": "Plan RFID event tracking for a multi-station experience. Compare a tap-based scavenger hunt, a visitor passport and product bookmarks for exhibitions.",
     "heading": "Build a visitor passport that tolerates repeat taps",
     "example": "Give visitors a wristband linked to a random event ID. At each exhibit, a reader records the station and shows a visible acknowledgement. A second tap at the same station displays the existing stamp. After three distinct stops the visitor can claim a reward. Keep an alternative staffed route for guests without wristbands.",
@@ -472,9 +552,15 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "touchscreen-product-catalogue",
     "title": "Interactive Product Catalogues for Exhibition Kiosks",
+    "seoTitle": "Touchscreen Product Catalogues",
     "group": "Activation briefs",
-    "image": "/assets/digital-experiences/bharattex/5f-vision.jpg",
-    "intro": "Plan a touchscreen product selector for a busy exhibition. Help buyers filter a digital catalogue, compare specifications and take a shortlist away from the stand.",
+    "image": "/assets/blog/pexels-3183194.jpg",
+    "imageAlt": "Digital publication open on a tablet",
+    "imageSize": {
+      "width": 1280,
+      "height": 854
+    },
+    "intro": "Compare a touchscreen product selector, a digital catalogue and a configurator for an exhibition kiosk. Help buyers save a shortlist with limited Wi-Fi.",
     "heading": "Start with the buyer’s application",
     "example": "A textile buyer needs an outdoor fabric for a hotel terrace. The opening screen asks about use, finish and maintenance. It shows two matching ranges beside their physical sample numbers. Tapping a range reveals approved test results. A QR code saves the shortlist so another visitor can use the kiosk.",
     "comparison": "Choose the simplest useful interface",
@@ -508,8 +594,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "event-photo-sharing",
     "title": "Private Event Photo Sharing with QR Codes",
+    "seoTitle": "Event Photo Sharing with QR Codes",
     "group": "Activation briefs",
-    "image": "/assets/site-content/ai-photo-booth.jpg",
+    "image": "/assets/blog/pexels-7973212.jpg",
+    "imageAlt": "Guests posing together for a smartphone photo",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
     "intro": "Plan instant photo sharing for events without putting every guest in one public album. Choose how guests retrieve photos, approve display and request removal.",
     "heading": "Separate photo pickup from public display",
     "example": "At a conference portrait station, show a guest-specific QR code after capture. The guest opens a private preview and can download the image or separately approve it for a public screen. Clear the station before the next session and prevent the next guest from reopening the previous preview using the back button.",
@@ -544,8 +636,14 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "social-media-wall",
     "title": "Social Media Walls and Hashtag Walls for Events",
+    "seoTitle": "Social Media Walls for Events",
     "group": "Activation briefs",
-    "image": "/assets/site-content/led-wall-content.webp",
+    "image": "/assets/blog/pexels-34774320.jpg",
+    "imageAlt": "Speaker in front of a large wall of portraits",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
     "intro": "Build a moderated social media wall for events with a hashtag feed, direct guest submissions and a backup playlist for stage screens and sponsor lounges.",
     "heading": "Run two screens from one approved queue",
     "example": "For a US conference, use a wide stage layout with one short post at a time and a portrait screen in the lobby with a grid of photos. Give the moderator a preview of both crops. Keep the sponsor logo in a reserved area so it never covers a face or attendee message.",
@@ -580,9 +678,15 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "in-game-promotions",
     "title": "In-Game Promotions and Sponsorship Valuation Calculator",
+    "seoTitle": "Sponsorship Valuation Calculator",
     "group": "Activation briefs",
-    "image": "/assets/site-content/interactive-installations.jpg",
-    "intro": "Estimate the value of a sports sponsorship and plan an in-game promotion for a short break in play. Test how participation and fulfilment costs change the estimate.",
+    "image": "/assets/briefs/pexels-32965264.jpg",
+    "imageAlt": "Basketball arena with spectators and a scoreboard",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
+    "intro": "Use the sponsorship valuation calculator to estimate media value, fan engagement and delivery costs. Plan an in-game promotion for a short break.",
     "heading": "Fit the promotion into a stoppage",
     "example": "During a timeout, show a sponsor question on the arena screen. Fans use a short code to answer on their phones. Close the round when play resumes and deliver the reward on the phone. This leaves the main screen free for the match and lets staff verify a redemption at the concourse.",
     "comparison": "Build a defensible value estimate",
@@ -616,9 +720,15 @@ export const activationBriefs: Solution[] = [
   {
     "slug": "trade-show-booth-design",
     "title": "Interactive Trade Show Booth Design for US Exhibits",
+    "seoTitle": "US Trade Show Booth Design",
     "group": "Activation briefs",
-    "image": "/assets/digital-experiences/bharattex/5f-vision.jpg",
-    "intro": "Plan the digital layer of a US trade show exhibit. Compare booth designs for a small inline space, a corner and an island before briefing a builder or rental partner.",
+    "image": "/assets/blog/pexels-14999409.jpg",
+    "imageAlt": "A car on display in a glass exhibition stand",
+    "imageSize": {
+      "width": 1280,
+      "height": 853
+    },
+    "intro": "Compare US trade show booth layouts for inline, corner and island exhibits. Plan demos and confirm technical requirements with your builder.",
     "heading": "Draw the visitor path before choosing a display",
     "example": "For a 10 by 10 foot inline booth, sketch the demo position and the space a visitor occupies while using it. Keep the product message visible above the interaction. Move the sales conversation to the side so the next visitor can see the demo. Mark power and cable routes with the appointed builder.",
     "comparison": "Compare three exhibit layouts",

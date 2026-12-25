@@ -33,7 +33,7 @@ export default function EventSolutions() {
         })),
       })} />
       <div className="content-grid px-6 pb-28 pt-10 sm:px-24">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#d4af37]">Project planning</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#d4af37] [html.day-theme_&]:text-[#795a08]">Project planning</p>
         <h1 className="mt-5 max-w-4xl text-[clamp(2.25rem,6vw,5.5rem)] font-bold leading-[1.02] tracking-tight">
           Event technology solutions
         </h1>

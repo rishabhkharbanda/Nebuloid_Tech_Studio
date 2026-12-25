@@ -6,7 +6,10 @@ export type Solution = {
   group: (typeof solutionGroups)[number]
   slug: string
   title: string
+  seoTitle?: string
   image: string
+  imageSize?: { width: number; height: number }
+  imageAlt?: string
   intro: string
   heading: string
   example: string

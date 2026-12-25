@@ -21,7 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = findSolution((await params).slug)
   if (!page) notFound()
   return createPageMetadata({
-    title: page.title, description: page.intro, image: page.image, path: `${hub}/${page.slug}`,
+    title: page.seoTitle ?? page.title,
+    description: page.intro,
+    image: page.image,
+    imageSize: page.imageSize,
+    imageAlt: page.imageAlt,
+    path: `${hub}/${page.slug}`,
   })
 }
 
@@ -52,7 +57,7 @@ export default async function EventSolution({ params }: Props) {
         <Link href={hub} className="inline-block py-3 text-sm hover:underline">← All event solutions</Link>
         <div className="mt-7 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
           <div className="min-w-0">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#d4af37]">{page.group}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#d4af37] [html.day-theme_&]:text-[#795a08]">{page.group}</p>
             <h1 className="mt-5 text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[1.06] tracking-tight [overflow-wrap:anywhere]">
               {page.title}
             </h1>
@@ -62,7 +67,7 @@ export default async function EventSolution({ params }: Props) {
             </Link>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-            <Image priority src={page.image} alt="" fill className="object-cover" sizes="(min-width: 1024px) 46vw, 90vw" />
+            <Image priority src={page.image} alt={page.imageAlt ?? ''} fill className="object-cover" sizes="(min-width: 1024px) 46vw, 90vw" />
           </div>
         </div>
         {page.slug === 'in-game-promotions' && <SponsorshipCalculator />}
