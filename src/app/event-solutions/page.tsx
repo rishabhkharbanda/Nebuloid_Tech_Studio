@@ -18,7 +18,7 @@ function anchor(group: string) {
 }
 
 const title = 'Event Technology Solutions and Planning Guides'
-const description = 'Compare exhibition games, AI activations, digital pavilions and event registration options. Find a sample visitor journey and a checklist for your brief.'
+const description = 'Explore exhibition technology, pop-up activations, product launches and check-in. Compare options and prepare a brief for your event team.'
 const path = '/event-solutions'
 
 export const metadata = createPageMetadata({ title, description, path })

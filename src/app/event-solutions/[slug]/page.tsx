@@ -1,3 +1,4 @@
+import { SponsorshipCalculator } from '@/components/site/sponsorship-calculator'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -31,6 +32,12 @@ export default async function EventSolution({ params }: Props) {
   const links = [page.resource]
   if (related) links.push({ label: related.title, href: `${hub}/${related.slug}` })
 
+  for (const item of solutions) {
+    if (item.options && item.related === page.slug && !links.some(link => link.href === hub + '/' + item.slug)) {
+      links.push({label:item.title, href:hub + '/' + item.slug})
+    }
+  }
+
   return (
     <PageShell>
       <JsonLd data={[
@@ -58,10 +65,20 @@ export default async function EventSolution({ params }: Props) {
             <Image priority src={page.image} alt="" fill className="object-cover" sizes="(min-width: 1024px) 46vw, 90vw" />
           </div>
         </div>
+        {page.slug === 'in-game-promotions' && <SponsorshipCalculator />}
         <div className="mt-14 grid gap-10 border-t border-white/20 pt-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight">{page.heading}</h2>
             <p className="mt-4 max-w-prose text-lg leading-relaxed">{page.example}</p>
+            {page.options && <section className="mt-10">
+              <h2 className="text-2xl font-semibold tracking-tight">{page.comparison}</h2>
+              <dl className="mt-5 divide-y divide-current/20 border-y border-current/20">
+                {page.options.map(option => <div key={option.name} className="grid gap-2 py-5 md:grid-cols-[1fr_2fr] md:gap-5">
+                  <dt className="font-semibold">{option.name}</dt>
+                  <dd className="leading-relaxed">{option.body}</dd>
+                </div>)}
+              </dl>
+            </section>}
             <h2 className="mt-10 text-2xl font-semibold tracking-tight">{page.question}</h2>
             <p className="mt-4 max-w-prose leading-relaxed">{page.answer}</p>
           </div>
