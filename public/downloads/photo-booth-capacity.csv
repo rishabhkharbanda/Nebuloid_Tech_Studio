@@ -1,0 +1,13 @@
+stations,seconds_per_session_including_reset,available_minutes_per_hour,whole_sessions_per_hour
+1,45,48,64
+1,60,48,48
+1,90,48,32
+1,120,48,24
+2,45,48,128
+2,60,48,96
+2,90,48,64
+2,120,48,48
+3,45,48,192
+3,60,48,144
+3,90,48,96
+3,120,48,72

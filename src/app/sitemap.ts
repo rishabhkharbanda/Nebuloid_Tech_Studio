@@ -1,3 +1,4 @@
+import { resources } from '@/lib/event-resources'
 import { planners } from '@/lib/event-planners'
 import { canonicalArticlePath } from '@/lib/blog-search'
 import { marketPages } from '@/lib/market-pages'
@@ -73,6 +74,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   )
   const dynamicRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/event-solutions'), changeFrequency: 'monthly', priority: 0.85 },
+    { url: absoluteUrl('/resources'), changeFrequency: 'monthly', priority: 0.8 },
+    ...resources.map(r => ({ url: absoluteUrl('/resources/' + r.slug), changeFrequency: 'monthly' as const, priority: 0.75 })),
     { url: absoluteUrl('/tools'), changeFrequency: 'monthly', priority: 0.85 },
     ...planners.map(tool => ({ url: absoluteUrl('/tools/' + tool.slug), changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...marketPages.map(({ market, slug }) => ({
