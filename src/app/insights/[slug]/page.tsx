@@ -1,3 +1,4 @@
+import { PavilionExample } from '@/components/site/pavilion-example'
 import { planners } from '@/lib/event-planners'
 import { articleGuide, canonicalArticlePath, searchSnippet } from '@/lib/blog-search'
 import Image from 'next/image'
@@ -192,6 +193,7 @@ export default async function InsightPage({ params }: PageProps) {
                   ))}
                 </div>
               )}
+              <PavilionExample slug={slug} />
               {slug === 'interactive-exhibition-displays' && (
                 <section className="mt-10 border-t border-current/20 pt-8">
                   <h2 className="text-3xl font-semibold">How BharatTex paired a large display with a touchscreen</h2>

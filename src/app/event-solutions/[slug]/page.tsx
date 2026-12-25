@@ -1,3 +1,4 @@
+import { PavilionExample } from '@/components/site/pavilion-example'
 import { SponsorshipCalculator } from '@/components/site/sponsorship-calculator'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -97,6 +98,7 @@ export default async function EventSolution({ params }: Props) {
             <Link className="inline-block py-2 font-semibold underline underline-offset-4" href="/contact">Send your brief</Link>
           </aside>
         </div>
+        <PavilionExample slug={page.slug} />
         <h2 className="mb-4 mt-16 text-2xl font-semibold">Related work and ideas</h2>
         {links.map(({ label, href }) => (
           <Link key={href} href={href} className="flex items-center justify-between gap-4 border-t border-white/15 py-5 hover:underline">
