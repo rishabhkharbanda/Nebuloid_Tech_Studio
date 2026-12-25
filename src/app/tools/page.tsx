@@ -31,6 +31,7 @@ export default function ToolsPage() {
             </Link>
           })}
         </div>
+        <Link className="mt-12 block rounded-3xl border border-current/25 p-6 text-xl font-semibold hover:underline" href="/resources">Download free event templates, guides and capacity studies →</Link>
         <h2 className="mt-16 text-3xl font-semibold">From the show floor</h2>
         <p className="my-4 max-w-2xl">See how the visitor journey changes across a book fair, a textile pavilion and an interactive gallery.</p>
         {[
