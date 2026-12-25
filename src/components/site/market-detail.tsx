@@ -23,7 +23,12 @@ export function MarketDetail({ market, slug }: { market: Market; slug: string })
   const page = getPage(market, slug)
   const contact = '/contact?market=' + market
   const related = getPage(market, page.related)
+  const moreGuides = marketPages.filter(item =>
+    item.market === market && item.steps && item.related === slug && item.slug !== related.slug
+  )
   const links = [
+    ...(page.resource ? [page.resource] : []),
+    ...moreGuides.map(item => ({ label: item.title, href: hub + '/' + item.slug })),
     { label: related.title, href: hub + '/' + related.slug },
     { label: 'Browse our digital projects', href: '/digital-experiences' },
   ]
@@ -52,13 +57,26 @@ export function MarketDetail({ market, slug }: { market: Market; slug: string })
             </Link>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-            <Image priority src={page.image} alt="" fill className="object-cover" sizes="(min-width: 1024px) 46vw, 90vw" />
+            <Image priority src={page.image} alt={page.imageAlt ?? ''} fill className="object-cover" sizes="(min-width: 1024px) 46vw, 90vw" />
           </div>
         </div>
         <div className="mt-14 grid gap-10 border-t border-white/20 pt-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight">{page.heading}</h2>
             <p className="mt-4 max-w-prose text-lg leading-relaxed">{page.example}</p>
+            {page.steps && (
+              <ol className="mt-8 divide-y divide-current/20 border-y border-current/20">
+                {page.steps.map((step, index) => (
+                  <li key={step.name} className="flex gap-4 py-5">
+                    <span className="font-mono text-sm pt-1" aria-hidden>0{index + 1}</span>
+                    <div>
+                      <h3 className="text-xl font-semibold">{step.name}</h3>
+                      <p className="mt-2 max-w-prose leading-relaxed">{step.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
             {page.source && (
               <p className="mt-4 text-sm leading-relaxed">
                 Independent planning suggestions from Nebuloid. We are unaffiliated with the organiser.{' '}
@@ -66,8 +84,9 @@ export function MarketDetail({ market, slug }: { market: Market; slug: string })
               </p>
             )}
             <p className="mt-6 max-w-prose leading-relaxed">
-              Our team in India develops the software. Include your local partner for hardware,
-              installation and on-site operation when planning a {markets[market]} project.
+              {market === 'india'
+                ? 'Share the city, venue access hours and equipment available on site so Nebuloid can scope the software and agree who will handle setup.'
+                : <>Our team in India develops the software. Include your local partner for hardware, installation and on-site operation when planning a {markets[market]} project.</>}
             </p>
             <h2 className="mt-10 text-2xl font-semibold tracking-tight">{page.question}</h2>
             <p className="mt-4 max-w-prose leading-relaxed">{page.answer}</p>

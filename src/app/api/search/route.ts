@@ -1,3 +1,4 @@
+import { marketPages, markets } from '@/lib/market-pages'
 import { NextResponse } from 'next/server'
 import {
   getBlogPostsForListingCached,
@@ -12,6 +13,13 @@ import {
 } from '@/lib/search-index'
 import { digitalProjects } from '@/lib/digital-data'
 import { projects } from '@/lib/site-data'
+
+const regionalResults: SearchResult[] = marketPages.map(page => ({
+  title: page.title,
+  href: '/' + page.market + '/' + page.slug,
+  category: markets[page.market],
+  excerpt: page.intro,
+}))
 
 function projectResults(): SearchResult[] {
   return projects.map((project) => ({
@@ -66,6 +74,7 @@ export async function GET(request: Request) {
 
   const index = mergeSearchResults(
     staticSearchIndex,
+    regionalResults,
     serviceResults,
     projectResults(),
     digitalResults(digitalCards),
