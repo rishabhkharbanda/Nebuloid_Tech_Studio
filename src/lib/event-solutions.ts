@@ -1,13 +1,20 @@
-export const solutionGroups = ['Event services', 'Interactive technology', 'Industry briefs', 'Planning guides'] as const
+import { activationBriefs } from './activation-briefs'
+
+export const solutionGroups = ['Event services', 'Interactive technology', 'Industry briefs', 'Planning guides', 'Activation briefs'] as const
 
 export type Solution = {
   group: (typeof solutionGroups)[number]
   slug: string
   title: string
+  seoTitle?: string
   image: string
+  imageSize?: { width: number; height: number }
+  imageAlt?: string
   intro: string
   heading: string
   example: string
+  comparison?: string
+  options?: {name: string; body: string}[]
   brief: string[]
   question: string
   answer: string
@@ -478,6 +485,7 @@ export const solutions: Solution[] = [
     resource: { label: 'Pick-up and learn display', href: '/experiences/pick-up-and-learn-display' },
     related: 'interactive-exhibition-solutions',
   },
+  ...activationBriefs,
 ]
 
 export function findSolution(slug: string) {

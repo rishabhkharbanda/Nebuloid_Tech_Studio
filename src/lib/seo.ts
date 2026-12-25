@@ -81,6 +81,8 @@ type PageMetadataOptions = {
   path: string
   keywords?: string[]
   image?: string
+  imageSize?: { width: number; height: number }
+  imageAlt?: string
   type?: 'website' | 'article'
   noIndex?: boolean
   canonicalPath?: string
@@ -101,6 +103,8 @@ export function createPageMetadata({
   path,
   keywords = [],
   image,
+  imageSize,
+  imageAlt,
   type = 'website',
   noIndex = false,
   canonicalPath,
@@ -141,9 +145,9 @@ export function createPageMetadata({
       images: [
         {
           url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: title,
+          width: imageSize?.width ?? 1200,
+          height: imageSize?.height ?? 630,
+          alt: imageAlt ?? title,
         },
       ],
       ...(type === 'article'
