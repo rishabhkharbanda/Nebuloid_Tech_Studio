@@ -128,7 +128,7 @@ export function ContactSection() {
     const form = event.currentTarget
     const data = new FormData(form)
     const query = new URLSearchParams(window.location.search).get('market')
-    const market = query === 'usa' || query === 'dubai' ? query : 'unspecified'
+    const market = query === 'usa' || query === 'dubai' || query === 'india' ? query : 'unspecified'
     const message = String(data.get('message') ?? '').trim()
 
     try {
@@ -144,7 +144,7 @@ export function ContactSection() {
           budget: data.get('budget'),
           timeline: data.get('timeline'),
           message: message && market !== 'unspecified'
-            ? `[Event market: ${market === 'usa' ? 'USA' : 'Dubai'}]\n${message}`
+            ? `[Event market: ${market === 'usa' ? 'USA' : market === 'india' ? 'India' : 'Dubai'}]\n${message}`
             : message,
         }),
       })
