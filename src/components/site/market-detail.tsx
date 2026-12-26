@@ -5,7 +5,7 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import { PageShell } from '@/components/site/page-shell'
 import { JsonLd } from '@/components/site/json-ld'
 import { marketPages, markets, type Market } from '@/lib/market-pages'
-import { createPageMetadata, getBreadcrumbSchema, getFaqSchema } from '@/lib/seo'
+import { createPageMetadata, getBreadcrumbSchema, getFaqSchema, getServiceSchema } from '@/lib/seo'
 
 function getPage(market: Market, slug: string) {
   return marketPages.find(item => item.market === market && item.slug === slug) ?? notFound()
@@ -42,6 +42,9 @@ export function MarketDetail({ market, slug }: { market: Market; slug: string })
           { name: page.title, path: `${hub}/${page.slug}` },
         ]),
         getFaqSchema([{ question: page.question, answer: page.answer }]),
+        ...(!page.source && !page.steps ? [
+          getServiceSchema({ name: page.title, description: page.intro, path: hub + '/' + page.slug, image: page.image, areaServed: [markets[market]] }),
+        ] : []),
       ]} />
       <article className="content-grid px-6 pb-28 pt-4 sm:px-24">
         <Link href={`/event-solutions#${market}`} className="inline-block py-3 text-sm hover:underline">← All event solutions</Link>

@@ -1,3 +1,4 @@
+import { AnswerSummary } from '@/components/site/answer-summary'
 import { RelatedBrief } from '@/components/site/related-brief'
 import { PavilionExample } from '@/components/site/pavilion-example'
 import { planners } from '@/lib/event-planners'
@@ -142,6 +143,8 @@ export default async function InsightPage({ params }: PageProps) {
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#F1E9DB]/70 md:text-xl">
             {post.excerpt}
           </p>
+
+          <AnswerSummary slug={slug} />
 
           <BlogArticleTools title={post.title} url={articleUrl} />
 

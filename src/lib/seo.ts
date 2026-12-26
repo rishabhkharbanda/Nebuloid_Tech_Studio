@@ -186,6 +186,7 @@ export function getOrganizationSchema() {
     '@type': 'Organization',
     '@id': absoluteUrl('/#organization'),
     name: siteConfig.name,
+    alternateName: siteConfig.shortName,
     url: siteConfig.url,
     logo: {
       '@type': 'ImageObject',
@@ -285,11 +286,13 @@ export function getServiceSchema({
   description,
   path,
   image,
+  areaServed = ['IN', 'Worldwide'],
 }: {
   name: string
   description: string
   path: string
   image?: string
+  areaServed?: string[]
 }) {
   return {
     '@context': 'https://schema.org',
@@ -303,7 +306,7 @@ export function getServiceSchema({
         : absoluteUrl(image)
       : undefined,
     provider: { '@id': absoluteUrl('/#organization') },
-    areaServed: ['IN', 'Worldwide'],
+    areaServed,
     serviceType: name,
   }
 }

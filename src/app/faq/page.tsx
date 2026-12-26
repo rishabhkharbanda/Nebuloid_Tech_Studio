@@ -18,10 +18,18 @@ export const metadata: Metadata = createPageMetadata({
   ],
 })
 
+const deliveryFaqs = [
+  { question: 'Do you support exhibitions in Dubai and the United States?', answer: 'Nebuloid can develop software and creative technology from India for international projects. Confirm local hardware, installation, logistics and show-day staffing with the delivery partner before booking.' },
+  { question: 'How can I estimate an event technology budget?', answer: 'Share venue, show days, equipment, staffing, visitor volume and creative requirements. Our free event planning calculators can help you compare cost assumptions before requesting a project-specific quote.' },
+  { question: 'How can I evaluate your exhibition work?', answer: 'Browse the digital experience case studies, including BharatTex and the National Book Trust FILBo pavilion, to see examples of our interactive installations and project photographs.' },
+]
+
+const allFaqs = [...faqs, ...deliveryFaqs]
+
 export default function FaqPage() {
   return (
     <PageShell>
-      <JsonLd data={getFaqSchema([...faqs])} />
+      <JsonLd data={getFaqSchema(allFaqs)} />
       <div className="section-padding pb-32">
         <div className="content-grid">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#d4af37]">
@@ -32,7 +40,7 @@ export default function FaqPage() {
           </h1>
 
           <div className="mt-16 divide-y divide-white/10 border-y border-white/10">
-            {faqs.map((faq) => (
+            {allFaqs.map((faq) => (
               <div key={faq.question} className="py-10 md:py-12">
                 <h2 className="text-xl font-semibold leading-snug tracking-[-0.02em] md:text-2xl">
                   {faq.question}
@@ -42,6 +50,12 @@ export default function FaqPage() {
                 </p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+            <Link className="underline" href="/tools">Event planning calculators</Link>
+            <Link className="underline" href="/digital-experiences">Project case studies</Link>
+            <Link className="underline" href="/event-solutions">Explore event solutions</Link>
           </div>
 
           <Link

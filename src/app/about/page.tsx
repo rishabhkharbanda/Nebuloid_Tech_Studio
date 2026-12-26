@@ -1,3 +1,4 @@
+import { CompanyFacts } from '@/components/site/company-facts'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
@@ -61,6 +62,8 @@ export default function AboutPage() {
           <AboutProcessSection />
         </div>
       </div>
+
+      <CompanyFacts />
 
       <DigitalImpactStatsSection showViewAll={false} />
 

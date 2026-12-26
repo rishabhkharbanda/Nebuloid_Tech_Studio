@@ -22,6 +22,13 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/admin/', '/preview/', '/gone'],
       },
       {
+        // Search and user-initiated retrieval agents. Keep the same public/private
+        // boundaries as the wildcard; training crawler preferences are unchanged.
+        userAgent: ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'],
+        allow: '/',
+        disallow: ['/api/', '/admin', '/preview/', '/gone'],
+      },
+      {
         userAgent: 'GPTBot',
         allow: ['/', '/llms.txt', '/feed.xml', '/sitemap.xml'],
         disallow: ['/api/', '/admin/', '/preview/'],
