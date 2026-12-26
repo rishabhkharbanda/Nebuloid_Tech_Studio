@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { FormEvent, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 
@@ -99,6 +100,9 @@ export default function AdminLoginPage() {
         >
           {loading ? 'Signing in…' : 'Sign in'}
         </button>
+        <Link href="/admin/login/reset" className="mt-4 block py-2 text-center text-sm font-medium text-[#92400e] underline underline-offset-4">
+          Forgot password?
+        </Link>
       </form>
     </div>
   )
