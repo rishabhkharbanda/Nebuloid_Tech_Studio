@@ -19,8 +19,8 @@ export async function POST(request: Request) {
     const { currentPassword, newPassword, confirmation } = body ?? {}
     if (typeof currentPassword !== 'string' || !currentPassword ||
         typeof newPassword !== 'string' || !newPassword.trim() ||
-        Array.from(newPassword).length < 15 || Buffer.byteLength(newPassword, 'utf8') > 72) {
-      return failure('Enter your current password and a new password of at least 15 characters and at most 72 bytes.', 400)
+        Array.from(newPassword).length < 10 || Buffer.byteLength(newPassword, 'utf8') > 72) {
+      return failure('Enter your current password and a new password of at least 10 characters and at most 72 bytes.', 400)
     }
     if (confirmation !== newPassword) return failure('The new passwords do not match.', 400)
     if (currentPassword === newPassword) return failure('Choose a different password.', 400)
