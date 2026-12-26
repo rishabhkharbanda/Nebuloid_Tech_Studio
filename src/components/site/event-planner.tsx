@@ -3,9 +3,17 @@
 import { useSyncExternalStore, useState } from 'react'
 import { Download, RotateCcw } from 'lucide-react'
 import { tasks } from '@/lib/event-planners'
+import { portraitCapacity } from '@/lib/portrait-capacity'
 
 type Field = [string, number, number?, number?, boolean?]
 const fields: Record<string, Field[]> = {
+  'ai-photo-booth-processing-capacity-calculator': [
+    ['Portraits expected in peak window', 120, 1, 10000000, true],
+    ['Peak window (minutes)', 60, 1, 1440],
+    ['Seconds per render (measured)', 45, 1, 3600],
+    ['Current concurrent processing slots', 2, 1, 10000, true],
+    ['Target utilisation (%)', 80, 1, 100],
+  ],
   'exhibition-stall-cost-calculator': [
     ["Width (m)", 6, 0.01, 1000],
     ["Depth (m)", 3, 0.01, 1000],
@@ -148,6 +156,12 @@ function Calculator({ slug }: { slug: string }) {
   if (invalid >= 0) {
     const [label, , min = 0, max = 1000000000, integer] = schema[invalid]
     error = label + ' requires a ' + (integer ? 'whole ' : '') + 'number from ' + min + ' to ' + max + '.'
+  } else if (slug === 'ai-photo-booth-processing-capacity-calculator') {
+    const result = portraitCapacity(a,b,c,d,e)
+    rows = [['Required concurrent processing slots', format.format(result.requiredSlots)],
+      ['Current modelled capacity in peak window', format.format(result.capacity)+' portraits'],
+      ['Modelled portrait shortfall', format.format(result.shortfall)],
+      ['Additional slots needed', format.format(result.additionalSlots)]]
   } else if (slug === 'event-roi-calculator') {
     const net = b * c / 100 - a
     rows = [['Event ROI', percent(net/a)], ['Profit after event cost', cash(net)], ['Break-even sales', c ? cash(a*100/c) : 'No break-even at 0% margin']]
@@ -204,7 +218,7 @@ function Calculator({ slug }: { slug: string }) {
     <>
       <div className="grid items-start gap-7 lg:grid-cols-[3fr_2fr]">
         <div className="min-w-0">
-          <p className="mb-5 text-sm opacity-80">Replace the example values with your own.{slug === 'event-carbon-footprint-calculator' && ' The factors shown are hypothetical. Enter verified factors for your region and travel mode.'}{financial && ' Currency changes the label only. These figures are not a quote.'}</p>
+          <p className="mb-5 text-sm opacity-80">Replace the example values with your own.{slug === 'ai-photo-booth-processing-capacity-calculator' && ' Use the time per render measured under comparable load. These outputs estimate steady-flow capacity, not guest waiting time.'}{slug === 'event-carbon-footprint-calculator' && ' The factors shown are hypothetical. Enter verified factors for your region and travel mode.'}{financial && ' Currency changes the label only. These figures are not a quote.'}</p>
           <div className="grid gap-5 sm:grid-cols-2">
             {financial && <label className="text-sm font-medium sm:col-span-2">Currency
               <select className={input} value={currency} onChange={ev=>setCurrency(ev.target.value)}>
