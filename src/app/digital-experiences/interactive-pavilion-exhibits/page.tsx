@@ -74,6 +74,11 @@ export default function InteractivePavilionExhibitsPage() {
           </dl>
           <p className="mt-6 leading-relaxed">Build these checks into the <Link href="/resources/exhibition-checklist" className="underline">exhibition planning checklist</Link> and share the <Link href="/resources/stall-design-brief" className="underline">stall design brief</Link> with your production partners before installation.</p>
         </section>
+        <section className="mx-auto mt-12 max-w-5xl" aria-labelledby="pavilion-measurement">
+          <h2 id="pavilion-measurement" className="text-3xl font-semibold">How to document visitor engagement</h2>
+          <p className="mt-4 leading-relaxed">Use three separate records for a similar pavilion: observed entries at the walkway, completed interactions at each digital station, and operational issues such as a reset or instructions needed. Do not count a visitor watching the puppet scene as a completed touchscreen interaction. Agree on observation intervals and definitions with the organiser before data collection.</p>
+          <p className="mt-4 leading-relaxed">For future projects, see <Link href="/dubai/exhibition-visitor-tracking" className="underline">Dubai exhibition visitor tracking</Link>, <Link href="/dubai/digital-pavilion-solutions" className="underline">digital pavilion design for Dubai</Link> and <Link href="/usa/trade-show-technology" className="underline">US trade show technology</Link>. These guides adapt the design considerations to each market; they are not claims of a local deployment.</p>
+        </section>
         <section className="mx-auto mt-12 max-w-5xl rounded-3xl border border-current/20 p-6 sm:p-8">
           <h2 className="text-2xl font-semibold">Plan an interactive pavilion</h2>
           <p className="mt-3 leading-relaxed">Nebuloid Tech Studio develops interactive experiences for exhibitions and visitor spaces. Explore <Link href="/event-solutions/state-pavilion-planning" className="underline">state pavilion planning</Link> or <Link href="/experiences/push-and-learn-display" className="underline">push-to-learn displays</Link>.</p>
