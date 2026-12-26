@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { SiteSettingsEditor } from '@/components/admin/site-settings-editor'
 
 export default function AdminSiteSettingsPage() {
@@ -13,6 +14,9 @@ export default function AdminSiteSettingsPage() {
           without redeploying code.
         </p>
       </div>
+      <Link href="/admin/change-password" className="inline-flex rounded-lg border border-black/15 bg-white px-4 py-2 text-sm font-medium text-[#111827] hover:bg-gray-50">
+        Change Password
+      </Link>
       <SiteSettingsEditor />
     </div>
   )

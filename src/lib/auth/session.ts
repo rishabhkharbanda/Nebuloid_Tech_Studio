@@ -23,8 +23,9 @@ function getSecret() {
   return new TextEncoder().encode(secret)
 }
 
-export async function createSessionToken(user: SessionUser) {
+export async function createSessionToken(user: SessionUser, updatedAt: Date) {
   return new SignJWT({
+    accountVersion: updatedAt.getTime(),
     email: user.email,
     name: user.name,
     role: user.role,
@@ -53,22 +54,30 @@ export async function clearSessionCookie() {
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
+  const jar = await cookies()
+  const token = jar.get(COOKIE_NAME)?.value
+  if (!token) return null
+  let claims
   try {
-    const jar = await cookies()
-    const token = jar.get(COOKIE_NAME)?.value
-    if (!token) return null
-    const { payload } = await jwtVerify(token, getSecret())
-    if (!payload.sub || typeof payload.email !== 'string') return null
-    const role = payload.role === 'admin' ? 'admin' : 'editor'
-    return {
-      id: payload.sub,
-      email: payload.email,
-      name: typeof payload.name === 'string' ? payload.name : 'Admin',
-      role,
-    }
+    const { payload } = await jwtVerify(token, getSecret(), { algorithms: ['HS256'] })
+    claims = payload
   } catch {
     return null
   }
+  if (!claims.sub || typeof claims.email !== 'string') return null
+
+  // Read the current account on protected requests. Let database failures surface
+  // separately from an invalid session so a brief outage doesn't trigger a login loop.
+  const account = await readAdmin(claims.email)
+  if (!account || account.id !== claims.sub) return null
+  const version = account.updatedAt.getTime()
+  if (claims.accountVersion === undefined) {
+    // Cookies issued before versioning remain valid only until the next account edit.
+    if (!claims.iat || claims.iat * 1000 < version) return null
+  } else if (claims.accountVersion !== version) {
+    return null
+  }
+  return toSessionUser(account)
 }
 
 export async function requireSessionUser(roles?: Array<'admin' | 'editor'>) {
