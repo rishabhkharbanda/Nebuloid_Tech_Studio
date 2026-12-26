@@ -87,7 +87,7 @@ export default async function InsightPage({ params }: PageProps) {
   const suggestions = related.map(item => ({ ...item, ...blogCover(item, defaultImage) }))
 
   return (
-    <PageShell>
+    <PageShell breadcrumbTitle={post.title}>
       <JsonLd
         data={[
           getBreadcrumbSchema([
@@ -109,22 +109,7 @@ export default async function InsightPage({ params }: PageProps) {
       />
       <article className="section-padding pb-32">
         <div className="content-grid">
-          <nav
-            aria-label="Breadcrumb"
-            className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F1E9DB]/40"
-          >
-            <Link href="/" className="hover:text-[#d4af37]">
-              Home
-            </Link>
-            <span className="mx-2">/</span>
-            <Link href="/insights" className="hover:text-[#d4af37]">
-              Blogs
-            </Link>
-            <span className="mx-2">/</span>
-            <span className="text-[#F1E9DB]/60">{post.category}</span>
-          </nav>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/insights"
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F1E9DB]/50 transition-colors hover:text-[#d4af37]"
