@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
@@ -28,6 +29,7 @@ type DetailLayoutProps = {
   galleryTitle?: string
   galleryHeading?: string
   galleryAspect?: 'portrait' | 'video' | 'wide'
+  supportingContent?: ReactNode
 }
 
 function ChipList({ items }: { items: string[] }) {
@@ -73,6 +75,7 @@ export function DetailLayout({
   galleryTitle = 'Gallery',
   galleryHeading = 'Project visuals',
   galleryAspect = 'portrait',
+  supportingContent,
 }: DetailLayoutProps) {
   const hasGallery = gallery.length > 0
   const resolvedAlt = imageAlt?.trim() || title
@@ -177,6 +180,8 @@ export function DetailLayout({
             ))}
           </div>
         </div>
+
+        {supportingContent}
 
         <div className="mt-14 md:mt-16">
           <Link
