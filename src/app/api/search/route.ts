@@ -1,3 +1,4 @@
+import { planners } from '@/lib/event-planners'
 import { marketPages, markets } from '@/lib/market-pages'
 import { NextResponse } from 'next/server'
 import {
@@ -74,6 +75,12 @@ export async function GET(request: Request) {
 
   const index = mergeSearchResults(
     staticSearchIndex,
+    planners.map(tool => ({
+      title: tool.title,
+      href: '/tools/' + tool.slug,
+      category: 'Planning tool',
+      excerpt: tool.intro,
+    })),
     regionalResults,
     serviceResults,
     projectResults(),

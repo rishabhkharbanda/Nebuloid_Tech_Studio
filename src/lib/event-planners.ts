@@ -41,6 +41,86 @@ export const planners = [
     example: 'If nine portraits arrive and one fails, report 90% delivery even if the nine successful downloads were quick. Repeat the test with a group photo before sign-off.',
     article: '/insights/best-ai-photo-booth-software', link: 'Compare AI photo booth software',
   },
+  {
+    "slug": "exhibition-stall-cost-calculator",
+    "title": "Exhibition stall cost calculator",
+    "short": "Stall cost",
+    "article": "/insights/exhibition-booth-ideas",
+    "link": "Compare exhibition booth ideas",
+    "intro": "Build a stall estimate from floor space, fabrication, on-site services and freight. Check the cost per square metre before comparing supplier quotes.",
+    "method": "Multiply width by depth to get the footprint. Apply the space and build rates to that area, then add services and freight once. Set the space rate to zero if you already have a stand and exclude any extras included in the build rate.",
+    "example": "A 6 m by 3 m stall has 18 m² of floor space. At 200 per m² for the site and 300 for the build, plus 900 for services and 450 for freight, the estimate is 10,350 before tax. Confirm dismantling and storage separately."
+  },
+  {
+    "slug": "event-budget-calculator",
+    "title": "Event budget calculator",
+    "short": "Event budget",
+    "article": "/insights/corporate-event-ideas",
+    "link": "Explore corporate event formats",
+    "intro": "Set a working budget for a conference or corporate event. See how attendance, catering and a contingency reserve affect your spending limit.",
+    "method": "Add fixed venue, production and other costs to the per-person cost multiplied by expected guests. Apply the reserve percentage to that subtotal. Divide the budget including the reserve by the guest count to estimate the cost per attendee.",
+    "example": "For 200 guests at 40 each, with venue costs of 5,000, production of 3,000 and other costs of 1,000, the subtotal is 17,000. A 10% reserve brings the budget to 18,700 or 93.50 per guest. Include fees and taxes consistently across quotes."
+  },
+  {
+    "slug": "led-video-wall-calculator",
+    "title": "LED video wall calculator",
+    "short": "LED wall layout",
+    "article": "/insights/event-motion-graphics",
+    "link": "Plan motion graphics for events",
+    "intro": "Find the panel count and native pixel dimensions for a rectangular LED wall. Check the assembled size against the venue before ordering content.",
+    "method": "Round each requested dimension up to a whole cabinet. Multiply the grid columns and rows by the cabinet pixel width and height from the supplier. This assumes a single flat grid with matching panels. Use the resulting canvas to brief the designer and confirm processor limits with your AV partner.",
+    "example": "A minimum 4.8 m by 2.7 m wall built with 500 mm square cabinets needs 10 columns and 6 rows. The finished size is 5 m by 3 m. With 192 by 192 pixels per cabinet, export the artwork at 1,920 by 1,152 pixels."
+  },
+  {
+    "slug": "exhibition-space-calculator",
+    "title": "Exhibition space calculator",
+    "short": "Exhibition space",
+    "article": "/insights/digital-booth-design",
+    "link": "Plan a digital exhibition booth",
+    "intro": "Estimate the floor area for demo stations, seating and storage. Compare the required footprint with a stand allocation before approving a layout.",
+    "method": "Add the area of all demo stations to the non-overlapping meeting and storage areas. Divide by the fraction left after reserving circulation space. This early layout estimate does not determine permitted occupancy. Review the final plan with the venue.",
+    "example": "Three stations at 4 m² each, an 8 m² meeting zone and 4 m² of storage use 24 m². Reserving 25% of the entire stand for circulation requires 32 m². A 30 m² booking leaves a 2 m² shortfall."
+  },
+  {
+    "slug": "event-carbon-footprint-calculator",
+    "title": "Event carbon footprint calculator",
+    "short": "Travel and electricity",
+    "article": "/insights/hybrid-event-technology",
+    "link": "Explore hybrid formats",
+    "intro": "Estimate emissions from one travel mode and electricity use with your own factors. See the two contributions separately and report what the estimate covers.",
+    "method": "Multiply total passenger-kilometres by the travel factor and electricity by the local grid factor. Both factors must use kilograms of CO₂e per stated unit. Replace the illustrative factors with dated values for your transport mode and electricity region. Excludes accommodation, materials, waste, catering and freight. For more travel modes, run them separately with electricity set to zero to avoid double counting.",
+    "example": "Using hypothetical factors only, 2,000 passenger-km at 0.1 kg CO₂e per passenger-km give 200 kg. Another 500 kWh at 0.4 kg CO₂e per kWh add 200 kg. Together that is 400 kg CO₂e for the two categories. These example factors are not verified emissions data."
+  },
+  {
+    "slug": "event-attendance-calculator",
+    "title": "Event attendance calculator",
+    "short": "Attendance forecast",
+    "article": "/insights/interactive-conferences",
+    "link": "Plan an interactive conference",
+    "intro": "Forecast event attendance from registrations, expected no-shows and walk-ins. Estimate catering demand and compare it with confirmed capacity.",
+    "method": "Remove cancellations before applying your historic no-show percentage to the remaining registrations. Add expected unregistered arrivals and round up to whole guests. Compare that estimate with your venue’s confirmed guest limit. Use a comparable previous event for the rate and plan separately for staff.",
+    "example": "With 500 registrations, 20 cancellations and an estimated 15% no-show rate, expect 408 registered guests. Add 12 walk-ins to reach 420. A guest limit of 450 leaves room for 30 more people under this scenario."
+  },
+  {
+    "slug": "trade-show-lead-value-calculator",
+    "title": "Trade show lead value calculator",
+    "short": "Lead value",
+    "article": "/insights/exhibition-lead-capture",
+    "link": "Plan exhibition lead capture",
+    "intro": "Estimate the gross profit a trade show lead could generate. Compare your acquisition cost with the expected value before booking a booth.",
+    "method": "Multiply the qualification rate by the close rate among qualified leads. Apply that probability to average deal revenue times gross margin. This gives expected gross profit per captured lead before show costs. Use distinct contacts from the same sales cycle and treat this as a forecast.",
+    "example": "If 25% of 200 leads qualify and 20% of qualified leads buy, that implies 10 expected deals. At 3,000 in revenue and 40% margin, expected gross profit is 12,000. At 8,000 in total show costs, each lead costs 40 against an expected value of 60."
+  },
+  {
+    "slug": "event-technology-cost-calculator",
+    "title": "Event technology cost calculator",
+    "short": "Technology budget",
+    "article": "/insights/corporate-event-tech-checklist",
+    "link": "Use the event technology checklist",
+    "intro": "Compare event technology quotes by separating software setup, equipment rental, support days and attendee licences. Estimate the cost of adding a day.",
+    "method": "Add the one-time software and setup fee to the equipment charge for all rental days. Add the crew rate for staffed days and the attendee licence total. Rental days can include rehearsals. Check whether travel, tax and internet charges are already bundled before comparing totals.",
+    "example": "A 1,500 setup fee, three rental days at 600, two crew days at 350 and 250 licences at 2 add up to 4,500. An extra day with the same equipment and crew adds 950 if the licence count and fixed fees stay unchanged."
+  },
 ] as const
 
 export const tasks = [
