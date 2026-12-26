@@ -1,46 +1,62 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { FormEvent, useRef, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 
 export default function AdminLoginPage() {
-  const router = useRouter()
+  const submitting = useRef(false)
   const searchParams = useSearchParams()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  async function onSubmit(event: FormEvent) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (submitting.current) return
+    submitting.current = true
+    const fields = new FormData(event.currentTarget)
     setLoading(true)
     setError('')
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 30000)
+    let navigating = false
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: fields.get('email'), password: fields.get('password') }),
       })
-      const data = (await response.json()) as { error?: string }
-      if (!response.ok) {
-        setError(data.error || 'Unable to sign in.')
+      const data = await response.json().catch(() => null)
+      if (!response.ok || data?.ok !== true) {
+        setError(data?.error || 'Sign-in is unavailable. Please try again shortly.')
         return
       }
-      const rawNext = searchParams.get('next') || '/admin'
-      const next =
-        rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/admin'
-      router.replace(next)
-      router.refresh()
+      // A fresh document request reads the session cookie without cached router state.
+      const next = searchParams.get('next') || '/admin'
+      const destination = /^\/admin(?:\/[a-zA-Z0-9_-]+)*\/?$/.test(next) && !next.startsWith('/admin/login')
+        ? next : '/admin'
+      window.location.replace(destination)
+      navigating = true
     } catch {
-      setError('Unable to sign in.')
+      setError(controller.signal.aborted
+        ? 'Sign-in timed out. Please try again.'
+        : 'Could not reach the sign-in service. Check your connection and try again.')
     } finally {
-      setLoading(false)
+      window.clearTimeout(timeout)
+      if (!navigating) {
+        submitting.current = false
+        setLoading(false)
+      }
     }
   }
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <form
+        method="post"
+        action="/api/auth/login"
         onSubmit={onSubmit}
         className="w-full max-w-md rounded-2xl border border-black/10 bg-white p-8 shadow-sm"
       >
@@ -58,8 +74,7 @@ export default function AdminLoginPage() {
             type="email"
             required
             autoComplete="username"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            name="email"
             className="mt-2 w-full rounded-xl border border-black/10 px-3 py-2.5 outline-none ring-[#d4af37] focus:ring-2"
           />
         </label>
@@ -70,13 +85,12 @@ export default function AdminLoginPage() {
             type="password"
             required
             autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            name="password"
             className="mt-2 w-full rounded-xl border border-black/10 px-3 py-2.5 outline-none ring-[#d4af37] focus:ring-2"
           />
         </label>
 
-        {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
+        {error ? <p role="alert" className="mt-4 break-words text-sm text-red-600">{error}</p> : null}
 
         <button
           type="submit"
@@ -89,3 +103,4 @@ export default function AdminLoginPage() {
     </div>
   )
 }
+
