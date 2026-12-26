@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '@/components/site/breadcrumbs'
 import { Footer } from '@/components/site/footer'
 import { Navbar } from '@/components/site/navbar'
 import { SiteFloatingActions } from '@/components/site/site-floating-actions'
@@ -5,6 +6,7 @@ import { cn } from '@/lib/utils'
 
 type PageShellProps = {
   children: React.ReactNode
+  breadcrumbTitle?: string
   withTopPadding?: boolean
   /** Keep charcoal/cream dark palette even when site day theme is on. */
   forceDark?: boolean
@@ -12,6 +14,7 @@ type PageShellProps = {
 
 export function PageShell({
   children,
+  breadcrumbTitle,
   withTopPadding = true,
   forceDark = false,
 }: PageShellProps) {
@@ -30,7 +33,8 @@ export function PageShell({
       </a>
       <div className="grain-overlay" aria-hidden />
       <Navbar />
-      <main id="main-content" className={withTopPadding ? 'pt-28' : undefined}>
+      <main id="main-content" className={withTopPadding ? 'pt-20 md:pt-24' : 'pt-16 md:pt-20'}>
+        <Breadcrumbs title={breadcrumbTitle} />
         {children}
       </main>
       <Footer />
