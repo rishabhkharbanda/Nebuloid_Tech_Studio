@@ -88,5 +88,15 @@ export const resources = [
     "second": "Reserve 12 minutes per hour for delays. Divide 2,880 available seconds by the full cycle time, round down to complete sessions and multiply by independent stations. The CSV tests 45, 60, 90 and 120 seconds.",
     "limit": "These are modelled scenarios with one guest per session. A shared printer or processing queue can reduce capacity. Measure time from welcome to reset, including any wait that keeps the next guest from starting.",
     "file": "photo-booth-capacity.csv"
+  },
+  {
+    slug: 'ai-photo-booth-render-capacity',
+    title: 'AI photo booth rendering capacity: 12 modelled scenarios',
+    description: 'Compare 12 hypothetical peak portrait volumes and render times to estimate how many independent processing slots are needed.',
+    tool: 14,
+    first: 'At 80% target utilisation and 120 portraits per hour, a 15-second render needs one slot, a 30-second render needs two and a 60-second render needs three. At 240 portraits per hour and 90 seconds per render, eight slots are needed. Reducing measured render time can reduce the number of concurrent slots required.',
+    second: 'Vary portrait demand across 60, 120 and 240 requests per hour and render duration across 15, 30, 60 and 90 seconds. Use a 60-minute peak window and 80% target utilisation. Required concurrent slots = round up(peak portraits × seconds per render ÷ 2,880). Each row includes the modelled hourly capacity at that slot count, rounded down. Compare against your own measured request latency and provider concurrency limit.',
+    limit: 'This is an original mathematical planning model, not a survey, supplier performance test or measured event data. It assumes independent processing slots, a steady flow, uniform render duration and no shared bottleneck. Bursty arrivals, upload/download latency, retries, API quotas, moderation and local network interruptions are not modelled. It does not estimate individual guest waiting times. Validate with a peak-load rehearsal.',
+    file: 'ai-photo-booth-render-capacity.csv',
   }
 ]

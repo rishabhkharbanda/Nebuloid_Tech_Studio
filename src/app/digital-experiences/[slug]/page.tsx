@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { ProjectEvidence, hasProjectEvidence } from '@/components/site/authority-evidence'
 import { DetailLayout } from '@/components/site/detail-layout'
 import { JsonLd } from '@/components/site/json-ld'
 import { PageShell } from '@/components/site/page-shell'
@@ -39,7 +40,7 @@ function buildSections(project: PublicDigitalProject) {
 
   if (project.impact.length) {
     sections.push({
-      title: 'Business Impact',
+      title: hasProjectEvidence(project.slug) ? 'Intended project outcomes' : 'Business Impact',
       items: [...project.impact],
     })
   }
@@ -123,6 +124,7 @@ export default async function DigitalExperiencePage({ params }: PageProps) {
         galleryTitle={project.galleryTitle}
         galleryHeading={project.galleryHeading}
         galleryAspect={project.galleryAspect}
+        supportingContent={<ProjectEvidence slug={slug} />}
       />
     </PageShell>
   )

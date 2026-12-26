@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight, Check } from 'lucide-react'
+import { MarketEvidence } from '@/components/site/authority-evidence'
 import { PageShell } from '@/components/site/page-shell'
 import { JsonLd } from '@/components/site/json-ld'
 import { marketPages, markets, type Market } from '@/lib/market-pages'
@@ -104,6 +105,7 @@ export function MarketDetail({ market, slug }: { market: Market; slug: string })
             <Link className="inline-block py-2 font-semibold underline underline-offset-4" href={contact}>Send your brief</Link>
           </aside>
         </div>
+        <MarketEvidence market={market} slug={slug} />
         <h2 className="mb-4 mt-16 text-2xl font-semibold">Explore more ideas</h2>
         {links.map(({ label, href }) => (
           <Link key={href} href={href} className="flex items-center justify-between gap-4 border-t border-white/15 py-5 hover:underline">

@@ -1,3 +1,4 @@
+import { InternationalBuyerLinks } from '@/components/site/authority-evidence'
 import { AnswerSummary } from '@/components/site/answer-summary'
 import { RelatedBrief } from '@/components/site/related-brief'
 import { PavilionExample } from '@/components/site/pavilion-example'
@@ -225,6 +226,7 @@ export default async function InsightPage({ params }: PageProps) {
                   </Link>
                 </section>
               )}
+              <InternationalBuyerLinks slug={slug} />
               <RelatedBrief slug={slug} />
             </div>
 
