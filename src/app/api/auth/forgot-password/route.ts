@@ -28,8 +28,8 @@ export async function POST(request: Request) {
   if (body.action !== 'reset' || typeof code !== 'string' || code.length > 64 ||
       !/^[a-f0-9]{32}$/i.test(code.replace(/[-\s]/g, ''))) return fail('Invalid or expired code.')
   if (typeof newPassword !== 'string' || !newPassword.trim() ||
-      Array.from(newPassword).length < 15 || Buffer.byteLength(newPassword, 'utf8') > 72) {
-    return fail('Use at least 15 characters and at most 72 bytes.')
+      Array.from(newPassword).length < 10 || Buffer.byteLength(newPassword, 'utf8') > 72) {
+    return fail('Use at least 10 characters and at most 72 bytes.')
   }
   if (confirmation !== newPassword) return fail('The passwords do not match.')
   try {
