@@ -7,6 +7,7 @@ import {
   Images,
   LayoutDashboard,
   LogOut,
+  KeyRound,
   MapPin,
   MonitorPlay,
   PanelsTopLeft,
@@ -24,6 +25,7 @@ const links = [
   { href: '/admin/digital-experiences', label: 'Digital Experiences', icon: MonitorPlay },
   { href: '/admin/location-landings', label: 'Location Landings', icon: MapPin },
   { href: '/admin/settings', label: 'Site Settings', icon: Settings },
+  { href: '/admin/change-password', label: 'Change Password', icon: KeyRound },
   { href: '/admin/media', label: 'Media Library', icon: Images },
 ]
 
