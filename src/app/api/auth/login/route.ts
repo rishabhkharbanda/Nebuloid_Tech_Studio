@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     }
     stage = 'session creation'
     const sessionUser = toSessionUser(user)
-    const token = await createSessionToken(sessionUser)
+    const token = await createSessionToken(sessionUser, user.updatedAt)
     await setSessionCookie(token)
     return NextResponse.json({ ok: true, user: sessionUser }, {
       headers: { 'Cache-Control': 'no-store' },
