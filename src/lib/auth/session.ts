@@ -82,18 +82,40 @@ export async function requireSessionUser(roles?: Array<'admin' | 'editor'>) {
   return user
 }
 
+// Only retry the read, never the credential check or session issuance.
+function transientRead(error: unknown): boolean {
+  let current = error
+  for (let depth = 0; depth < 6 && current instanceof Error; depth++) {
+    const cause: Error & { code?: unknown; sourceError?: unknown } = current
+    if (['TimeoutError', 'AbortError'].includes(cause.name)) return true
+    if (typeof cause.code === 'string' &&
+        /^(08000|08001|08003|08006|57P01|57P02|57P03|ECONNRESET|ETIMEDOUT|EAI_AGAIN|UND_ERR_CONNECT_TIMEOUT|UND_ERR_SOCKET)$/.test(cause.code)) return true
+    if (/^(fetch failed|Error connecting to database:|Server error \(HTTP status (502|503|504)\))/.test(cause.message)) return true
+    current = cause.sourceError ?? cause.cause
+  }
+  return false
+}
+
+async function readAdmin(email: string) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const db = getDb(AbortSignal.timeout(8000))
+      const [user] = await db.select().from(adminUsers).where(eq(adminUsers.email, email)).limit(1)
+      return user
+    } catch (error) {
+      if (attempt > 0 || !transientRead(error)) throw error
+      console.warn('CMS sign-in: retrying transient database read')
+      await new Promise(resolve => setTimeout(resolve, 350))
+    }
+  }
+}
+
 export async function authenticateAdmin(
   email: string,
   password: string,
 ): Promise<AdminUser | null> {
   if (!hasDatabase()) return null
-  const db = getDb()
-  const normalized = email.trim().toLowerCase()
-  const [user] = await db
-    .select()
-    .from(adminUsers)
-    .where(eq(adminUsers.email, normalized))
-    .limit(1)
+  const user = await readAdmin(email.trim().toLowerCase())
   if (!user) return null
   const ok = await verifyPassword(password, user.passwordHash)
   if (!ok) return null
@@ -108,3 +130,4 @@ export function toSessionUser(user: AdminUser): SessionUser {
     role: user.role === 'admin' ? 'admin' : 'editor',
   }
 }
+

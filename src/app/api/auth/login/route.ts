@@ -7,63 +7,44 @@ import {
 } from '@/lib/auth/session'
 import { hasDatabase } from '@/db/client'
 
-function hasSessionSecret() {
-  const secret = process.env.ADMIN_SESSION_SECRET?.trim()
-  return Boolean(secret && secret.length >= 32)
+export const maxDuration = 30
+
+function unavailable(stage: string) {
+  const reference = crypto.randomUUID()
+  console.error('CMS sign-in unavailable', { stage, reference })
+  return NextResponse.json(
+    { error: `Sign-in is temporarily unavailable. Please try again shortly. Reference: ${reference}` },
+    { status: 503, headers: { 'Cache-Control': 'no-store' } },
+  )
 }
 
 export async function POST(request: Request) {
+  const body = await request.json().catch(() => null)
+  const email = typeof body?.email === 'string' ? body.email.trim() : ''
+  const password = typeof body?.password === 'string' ? body.password : ''
+  if (!email || !password) {
+    return NextResponse.json({ error: 'Email and password are required.' }, { status: 400 })
+  }
+  if (!hasDatabase()) return unavailable('database configuration')
+  if ((process.env.ADMIN_SESSION_SECRET?.trim().length ?? 0) < 32) {
+    return unavailable('session configuration')
+  }
+
+  let stage = 'account lookup or password verification'
   try {
-    if (!hasDatabase()) {
-      return NextResponse.json(
-        {
-          error:
-            'CMS database is not configured on this environment. Add DATABASE_URL in Vercel project settings, then redeploy.',
-        },
-        { status: 503 },
-      )
-    }
-
-    if (!hasSessionSecret()) {
-      return NextResponse.json(
-        {
-          error:
-            'ADMIN_SESSION_SECRET is missing or too short on this environment. Add a 32+ character secret in Vercel, then redeploy.',
-        },
-        { status: 503 },
-      )
-    }
-
-    const body = (await request.json()) as { email?: string; password?: string }
-    const email = body.email?.trim() ?? ''
-    const password = body.password ?? ''
-    if (!email || !password) {
-      return NextResponse.json({ error: 'Email and password are required.' }, { status: 400 })
-    }
-
     const user = await authenticateAdmin(email, password)
     if (!user) {
       return NextResponse.json({ error: 'Invalid credentials.' }, { status: 401 })
     }
-
+    stage = 'session creation'
     const sessionUser = toSessionUser(user)
     const token = await createSessionToken(sessionUser)
     await setSessionCookie(token)
-
-    return NextResponse.json({ ok: true, user: sessionUser })
-  } catch (error) {
-    console.error('admin login failed', error)
-    // Drizzle wraps driver errors as "Failed query: ..."; the real reason is in `cause`.
-    const cause = error instanceof Error ? error.cause : undefined
-    const detail =
-      cause instanceof Error
-        ? cause.message
-        : error instanceof Error
-          ? error.message
-          : 'Unknown error'
-    return NextResponse.json(
-      { error: `Unable to sign in. ${detail}` },
-      { status: 500 },
-    )
+    return NextResponse.json({ ok: true, user: sessionUser }, {
+      headers: { 'Cache-Control': 'no-store' },
+    })
+  } catch {
+    return unavailable(stage)
   }
 }
+
