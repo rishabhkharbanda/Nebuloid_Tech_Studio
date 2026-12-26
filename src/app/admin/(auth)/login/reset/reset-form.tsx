@@ -62,7 +62,7 @@ export default function ResetForm() {
         <label className="block font-medium">New password
           <input name="newPassword" required type="password" autoComplete="new-password" aria-describedby="policy" className={input} />
         </label>
-        <p id="policy" className="text-xs text-gray-600">Use at least 15 characters and at most 72 bytes. Emoji and accented letters can use several bytes.</p>
+        <p id="policy" className="text-xs text-gray-600">Use at least 10 characters and at most 72 bytes. Emoji and accented letters can use several bytes.</p>
         <label className="block font-medium">Confirm new password
           <input name="confirmation" required type="password" autoComplete="new-password" className={input} />
         </label>
