@@ -22,6 +22,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   // /solutions permanently redirects to /experiences — do not list redirect sources.
   { url: absoluteUrl('/experiences'), changeFrequency: 'weekly', priority: 0.9 },
   { url: absoluteUrl('/digital-experiences'), changeFrequency: 'weekly', priority: 0.9 },
+  { url: absoluteUrl('/digital-experiences/interactive-pavilion-exhibits'), changeFrequency: 'monthly', priority: 0.85 },
   { url: absoluteUrl('/capabilities'), changeFrequency: 'weekly', priority: 0.9 },
   { url: absoluteUrl('/insights'), changeFrequency: 'weekly', priority: 0.85 },
   { url: absoluteUrl('/industries'), changeFrequency: 'monthly', priority: 0.85 },

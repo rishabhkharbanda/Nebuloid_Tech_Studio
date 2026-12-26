@@ -49,7 +49,7 @@ const examples: Record<string, Exhibit> = {
   },
 }
 
-export function PavilionExample({ slug }: { slug: string }) {
+export function PavilionExample({ slug, showCaseStudyLink = true }: { slug: string; showCaseStudyLink?: boolean }) {
   const item = Object.hasOwn(examples, slug) ? examples[slug] : undefined
   if (!item) return null
   const base = '/assets/pavilion/' + item.file
@@ -72,6 +72,7 @@ export function PavilionExample({ slug }: { slug: string }) {
         {!item.photo && <p className="mt-3 text-sm leading-relaxed">{item.description}</p>}
         <p className="mt-4 leading-relaxed">{item.note}</p>
         <Link className="mt-4 inline-block py-2 font-semibold underline underline-offset-4" href={item.link}>{item.label}</Link>
+        {showCaseStudyLink && <Link className="mt-2 block py-2 font-semibold underline underline-offset-4" href="/digital-experiences/interactive-pavilion-exhibits">See the illustrated pavilion showcase</Link>}
       </figcaption>
     </figure>
   )

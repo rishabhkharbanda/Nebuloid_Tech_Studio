@@ -27,7 +27,15 @@ export default async function DigitalExperiencesIndexPage() {
     description: card.overview,
     image: card.image,
     meta: card.client,
-  }))
+  })).filter(item => item.href !== '/digital-experiences/interactive-pavilion-exhibits')
+  items.push({
+    href: '/digital-experiences/interactive-pavilion-exhibits',
+    title: 'Interactive pavilion exhibits',
+    category: 'Exhibit design',
+    description: 'Photographs and silent films of Digital Kathputli, a wind turbine model and a push-to-learn screen, with practical design notes.',
+    image: '/assets/pavilion/detail.webp',
+    meta: 'Illustrated project showcase',
+  })
 
   return (
     <PageShell>
