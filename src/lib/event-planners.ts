@@ -121,6 +121,15 @@ export const planners = [
     "method": "Add the one-time software and setup fee to the equipment charge for all rental days. Add the crew rate for staffed days and the attendee licence total. Rental days can include rehearsals. Check whether travel, tax and internet charges are already bundled before comparing totals.",
     "example": "A 1,500 setup fee, three rental days at 600, two crew days at 350 and 250 licences at 2 add up to 4,500. An extra day with the same equipment and crew adds 950 if the licence count and fixed fees stay unchanged."
   },
+  {
+    slug: 'ai-photo-booth-processing-capacity-calculator',
+    title: 'AI photo booth processing capacity calculator',
+    short: 'AI portrait render capacity',
+    intro: 'Estimate concurrent AI portrait processing slots for a peak arrival window. Use your measured render time and compare your current capacity with expected demand.',
+    method: 'Multiply portraits expected in the peak interval by seconds per render, then divide by interval seconds × target utilisation. Round up to find the minimum number of independent processing slots. The available capacity is the floor of current slots × interval seconds × target utilisation divided by render seconds. A slot means one concurrently processing request, not a physical camera. This is a steady-flow planning model, not a measured queue forecast; provider quotas, retries, variable latency and network delays can lower capacity.',
+    example: 'For 120 portraits in 60 minutes, 45 seconds per request and 80% target utilisation, two independent slots are needed. Two slots allow 128 completed renders in the interval at the target. One slot allows 64, leaving a modelled shortfall of 56 portraits.',
+    article: '/resources/ai-photo-booth-render-capacity', link: 'Download the 12 modelled render scenarios',
+  },
 ] as const
 
 export const tasks = [
