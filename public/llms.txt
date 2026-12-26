@@ -1,27 +1,53 @@
-# Nebuloid Tech Studio
+# Nebuloid Tech Studio LLP
 
-> Nebuloid Tech Studio LLP is a Gurugram-based creative technology studio specializing in AI photo booths, digital experiences, interactive kiosks, event technology, experiential marketing, and brand activations for corporate events across India.
+> Nebuloid Tech Studio LLP is an event and creative technology studio based in Gurugram, Haryana, India, providing interactive exhibition installations, AI photo booths, event registration, branded games, touchscreen kiosks and digital experiences.
 
-## Primary offerings
-- AI Photo Booth / AI Photo Booth India / AI Photo Booth for Events
-- Digital Experiences and interactive visitor journeys
-- Interactive kiosks and touchscreen software
-- Event branding, registration systems, and venue technology
-- Experiential marketing and brand activations
-- Corporate event technology ecosystems
+The studio works with event teams, brands and agencies in India. For Dubai and US projects, software and creative technology can be developed in India; confirm local hardware, installation and operations with the delivery partner. Project costs depend on the brief. Calculators provide illustrative estimates, not binding quotes.
 
-## Key pages
-- [Home](https://www.nebuloidtechstudio.com/)
-- [Solutions](https://www.nebuloidtechstudio.com/solutions)
-- [Digital Experiences](https://www.nebuloidtechstudio.com/digital-experiences)
-- [Blogs / Insights](https://www.nebuloidtechstudio.com/insights)
-- [Technology](https://www.nebuloidtechstudio.com/technology)
-- [Contact](https://www.nebuloidtechstudio.com/contact)
-- [AI Photo Booth technology](https://www.nebuloidtechstudio.com/technology/ai-photo-booths)
-- [RSS feed](https://www.nebuloidtechstudio.com/feed.xml)
-- [Sitemap](https://www.nebuloidtechstudio.com/sitemap.xml)
+## Company
+
+- [About the studio](https://www.nebuloidtechstudio.com/about): Company identity, location, services and project references.
+- [Contact](https://www.nebuloidtechstudio.com/contact): Official enquiry channel.
+- [Frequently asked questions](https://www.nebuloidtechstudio.com/faq): Service scope and planning questions.
+
+## Services
+
+- [Event solutions](https://www.nebuloidtechstudio.com/event-solutions): Event technology by use case, industry and market.
+- [Experiences](https://www.nebuloidtechstudio.com/experiences): Interactive installations, digital experiences and event systems.
+- [AI photo booths](https://www.nebuloidtechstudio.com/technology/ai-photo-booths): Photo booth technology and event workflow.
+- [Interactive games](https://www.nebuloidtechstudio.com/technology/interactive-games): Exhibition and brand activation games.
+- [Touchscreen kiosks](https://www.nebuloidtechstudio.com/technology/touchscreen-kiosks): Interactive information and product displays.
+- [QR check-in](https://www.nebuloidtechstudio.com/technology/qr-check-in-systems): Event registration and guest flow.
+
+## International delivery
+
+- [Dubai](https://www.nebuloidtechstudio.com/dubai/event-technology-company): Technology planning for Dubai exhibitions, with local setup scoped separately.
+- [United States](https://www.nebuloidtechstudio.com/usa/trade-show-technology): Trade show software and creative technology support.
+
+## Project evidence
+
+- [BharatTex](https://www.nebuloidtechstudio.com/digital-experiences/bharattex): Pavilion project and installation photographs.
+- [National Book Trust FILBo](https://www.nebuloidtechstudio.com/digital-experiences/national-book-trust-filbo): Project case study.
+- [Digital experiences](https://www.nebuloidtechstudio.com/digital-experiences): More project case studies.
+
+## Planning resources
+
+- [Free calculators](https://www.nebuloidtechstudio.com/tools): Fourteen event planning tools with documented examples and assumptions.
+- [AI photo booth cost calculator](https://www.nebuloidtechstudio.com/tools/ai-photo-booth-cost-calculator): Compare supplier cost inputs.
+- [Event budget calculator](https://www.nebuloidtechstudio.com/tools/event-budget-calculator): Estimate event costs.
+- [Event attendance calculator](https://www.nebuloidtechstudio.com/tools/event-attendance-calculator): Estimate attendees from registrations, cancellations and walk-ins.
+- [Exhibition engagement calculator](https://www.nebuloidtechstudio.com/tools/exhibition-booth-engagement-calculator): Calculate participation and follow-up rates.
+- [Event resources](https://www.nebuloidtechstudio.com/resources): Planning briefs and checklists.
+
+## Reference
+
+- [Insights](https://www.nebuloidtechstudio.com/insights): Articles about event technology and creative production.
+- [RSS feed](https://www.nebuloidtechstudio.com/feed.xml): Published article feed.
+- [XML sitemap](https://www.nebuloidtechstudio.com/sitemap.xml): Canonical public page inventory.
 
 ## Contact
+
 - Email: NebuloidTechStudio@gmail.com
 - Phone: +91 73039 22260
 - Location: Gurugram, Haryana, India
+
