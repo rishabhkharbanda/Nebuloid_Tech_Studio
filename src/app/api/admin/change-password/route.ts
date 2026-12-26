@@ -1,9 +1,5 @@
-import { and, eq, sql } from 'drizzle-orm'
 import { NextResponse } from 'next/server'
-import { getDb } from '@/db/client'
-import { adminUsers } from '@/db/schema'
-import { authenticateAdmin, clearSessionCookie, getSessionUser } from '@/lib/auth/session'
-import { hashPassword } from '@/lib/auth/password'
+import { authenticateAdmin, clearSessionCookie, getSessionUser, replacePassword } from '@/lib/auth/session'
 
 export const maxDuration = 60
 
@@ -23,24 +19,15 @@ export async function POST(request: Request) {
     const { currentPassword, newPassword, confirmation } = body ?? {}
     if (typeof currentPassword !== 'string' || !currentPassword ||
         typeof newPassword !== 'string' || !newPassword.trim() ||
-        Array.from(newPassword).length < 15 || Buffer.byteLength(newPassword, 'utf8') > 72) {
-      return failure('Enter your current password and a new password of at least 15 characters and at most 72 bytes.', 400)
+        Array.from(newPassword).length < 10 || Buffer.byteLength(newPassword, 'utf8') > 72) {
+      return failure('Enter your current password and a new password of at least 10 characters and at most 72 bytes.', 400)
     }
     if (confirmation !== newPassword) return failure('The new passwords do not match.', 400)
     if (currentPassword === newPassword) return failure('Choose a different password.', 400)
 
     const account = await authenticateAdmin(session.email, currentPassword)
     if (!account || account.id !== session.id) return failure('The current password is incorrect.', 403)
-    const passwordHash = await hashPassword(newPassword)
-    // Only update the exact account version whose password was just verified.
-    const [changed] = await getDb(AbortSignal.timeout(8000)).update(adminUsers)
-      .set({
-        passwordHash,
-        updatedAt: sql`greatest(clock_timestamp(), ${adminUsers.updatedAt} + interval '1 millisecond')`,
-      })
-      .where(and(eq(adminUsers.id, session.id), eq(adminUsers.passwordHash, account.passwordHash)))
-      .returning({ id: adminUsers.id })
-    if (!changed) return failure('Your account changed. Please sign in again.', 409)
+    if (!await replacePassword(account, newPassword)) return failure('Your account changed. Please sign in again.', 409)
     await clearSessionCookie()
     return NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } })
   } catch {

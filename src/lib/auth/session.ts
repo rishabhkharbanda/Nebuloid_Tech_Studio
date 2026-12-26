@@ -1,9 +1,9 @@
 import { SignJWT, jwtVerify } from 'jose'
 import { cookies } from 'next/headers'
-import { eq } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import { getDb, hasDatabase } from '@/db/client'
 import { adminUsers, type AdminUser } from '@/db/schema'
-import { verifyPassword } from '@/lib/auth/password'
+import { hashPassword, verifyPassword } from '@/lib/auth/password'
 
 export type SessionUser = {
   id: string
@@ -105,7 +105,7 @@ function transientRead(error: unknown): boolean {
   return false
 }
 
-async function readAdmin(email: string) {
+export async function readAdmin(email: string) {
   for (let attempt = 0; ; attempt++) {
     try {
       const db = getDb(AbortSignal.timeout(8000))
@@ -140,3 +140,15 @@ export function toSessionUser(user: AdminUser): SessionUser {
   }
 }
 
+export async function replacePassword(account: AdminUser, newPassword: string) {
+  const passwordHash = await hashPassword(newPassword)
+  // Only update the exact account version whose password was just verified.
+  const [changed] = await getDb(AbortSignal.timeout(8000)).update(adminUsers)
+    .set({
+      passwordHash,
+      updatedAt: sql`greatest(clock_timestamp(), ${adminUsers.updatedAt} + interval '1 millisecond')`,
+    })
+    .where(and(eq(adminUsers.id, account.id), eq(adminUsers.passwordHash, account.passwordHash)))
+    .returning({ id: adminUsers.id })
+  return Boolean(changed)
+}
