@@ -1,3 +1,4 @@
+import { CompanyFacts } from '@/components/site/company-facts'
 import { EventPlanningLinks } from '@/components/site/event-planning-links'
 import type { Metadata } from 'next'
 import { Footer } from '@/components/site/footer'
@@ -41,6 +42,7 @@ export default async function Home() {
         <HeroSection slides={heroSlides} />
         <HomeScrollExplore />
         <EventPlanningLinks />
+        <CompanyFacts />
         <HomeBelowFold />
       </main>
       <Footer />
