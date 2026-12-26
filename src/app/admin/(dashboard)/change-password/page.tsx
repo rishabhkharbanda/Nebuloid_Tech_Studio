@@ -24,8 +24,8 @@ export default function ChangePasswordPage() {
     const password = String(data.get('newPassword') ?? '')
     if (password !== data.get('confirmation')) return setError('The new passwords do not match.')
     if (password === data.get('currentPassword')) return setError('Choose a different password.')
-    if (!password.trim() || Array.from(password).length < 15 || new TextEncoder().encode(password).length > 72) {
-      return setError('Use at least 15 characters and no more than 72 bytes.')
+    if (!password.trim() || Array.from(password).length < 10 || new TextEncoder().encode(password).length > 72) {
+      return setError('Use at least 10 characters and no more than 72 bytes.')
     }
     busy.current = true
     setPending(true)
@@ -77,7 +77,7 @@ export default function ChangePasswordPage() {
                 className="mt-2 block w-full rounded-xl border border-black/20 px-3 py-3 text-base focus:outline-2 focus:outline-[#b45309]" />
               {name === 'newPassword' && (
                 <span id="password-help" className="mt-2 block text-xs font-normal leading-5 text-gray-600">
-                  Use at least 15 characters. The limit is 72 bytes. Accented letters and emoji can use more than one byte.
+                  Use at least 10 characters. The limit is 72 bytes. Accented letters and emoji can use more than one byte.
                 </span>
               )}
             </label>
