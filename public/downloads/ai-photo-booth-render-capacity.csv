@@ -1,0 +1,13 @@
+peak_portraits_per_hour,seconds_per_render,target_utilisation_percent,required_concurrent_slots,modelled_portraits_per_hour
+60,15,80,1,192
+60,30,80,1,96
+60,60,80,2,96
+60,90,80,2,64
+120,15,80,1,192
+120,30,80,2,192
+120,60,80,3,144
+120,90,80,4,128
+240,15,80,2,384
+240,30,80,3,288
+240,60,80,5,240
+240,90,80,8,256
