@@ -19,7 +19,7 @@ export function CompanyFacts() {
         </div>
         <div className="rounded-xl border border-current/20 p-5">
           <dt className="font-semibold">Project examples</dt>
-          <dd className="mt-2 leading-relaxed">See the installations at <Link href="/digital-experiences/bharattex" className="underline">BharatTex</Link> and the <Link href="/digital-experiences/national-book-trust-filbo" className="underline">National Book Trust FILBo pavilion</Link>, plus <Link href="/tools" className="underline">free event planning tools</Link>.</dd>
+          <dd className="mt-2 leading-relaxed">See the installations at <Link href="/digital-experiences/bharattex" className="underline">BharatTex</Link> and the <Link href="/digital-experiences/national-book-trust-filbo" className="underline">National Book Trust FILBo pavilion</Link>, the <Link href="/digital-experiences/interactive-pavilion-exhibits" className="underline">interactive pavilion exhibit showcase</Link>, plus <Link href="/tools" className="underline">free event planning tools</Link>.</dd>
         </div>
         <div className="rounded-xl border border-current/20 p-5 min-w-0">
           <dt className="font-semibold">Contact the studio</dt>
