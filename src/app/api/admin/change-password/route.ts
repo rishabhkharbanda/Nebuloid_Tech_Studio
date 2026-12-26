@@ -1,9 +1,5 @@
-import { and, eq, sql } from 'drizzle-orm'
 import { NextResponse } from 'next/server'
-import { getDb } from '@/db/client'
-import { adminUsers } from '@/db/schema'
-import { authenticateAdmin, clearSessionCookie, getSessionUser } from '@/lib/auth/session'
-import { hashPassword } from '@/lib/auth/password'
+import { authenticateAdmin, clearSessionCookie, getSessionUser, replacePassword } from '@/lib/auth/session'
 
 export const maxDuration = 60
 
@@ -31,16 +27,7 @@ export async function POST(request: Request) {
 
     const account = await authenticateAdmin(session.email, currentPassword)
     if (!account || account.id !== session.id) return failure('The current password is incorrect.', 403)
-    const passwordHash = await hashPassword(newPassword)
-    // Only update the exact account version whose password was just verified.
-    const [changed] = await getDb(AbortSignal.timeout(8000)).update(adminUsers)
-      .set({
-        passwordHash,
-        updatedAt: sql`greatest(clock_timestamp(), ${adminUsers.updatedAt} + interval '1 millisecond')`,
-      })
-      .where(and(eq(adminUsers.id, session.id), eq(adminUsers.passwordHash, account.passwordHash)))
-      .returning({ id: adminUsers.id })
-    if (!changed) return failure('Your account changed. Please sign in again.', 409)
+    if (!await replacePassword(account, newPassword)) return failure('Your account changed. Please sign in again.', 409)
     await clearSessionCookie()
     return NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } })
   } catch {
