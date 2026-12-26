@@ -8,7 +8,7 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import { PageShell } from '@/components/site/page-shell'
 import { JsonLd } from '@/components/site/json-ld'
 import { findSolution, solutions } from '@/lib/event-solutions'
-import { createPageMetadata, getBreadcrumbSchema, getFaqSchema } from '@/lib/seo'
+import { createPageMetadata, getBreadcrumbSchema, getFaqSchema, getServiceSchema } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 const hub = '/event-solutions'
@@ -53,6 +53,9 @@ export default async function EventSolution({ params }: Props) {
           { name: page.title, path: `${hub}/${page.slug}` },
         ]),
         getFaqSchema([{ question: page.question, answer: page.answer }]),
+        ...(['Event services', 'Interactive technology'].includes(page.group) ? [
+          getServiceSchema({ name: page.title, description: page.intro, path: hub + '/' + page.slug, image: page.image, areaServed: ['India'] }),
+        ] : []),
       ]} />
       <article className="content-grid px-6 pb-28 pt-4 sm:px-24">
         <Link href={hub} className="inline-block py-3 text-sm hover:underline">← All event solutions</Link>
