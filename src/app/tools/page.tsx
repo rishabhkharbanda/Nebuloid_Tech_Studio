@@ -1,14 +1,14 @@
 import Link from 'next/link'
-import { ArrowUpRight, Calculator, Camera, Users, Ticket, ClipboardCheck, Timer } from 'lucide-react'
+import { ArrowUpRight, Calculator, Camera, Users, Ticket, ClipboardCheck, Timer, Store, Wallet, Monitor, Ruler, Leaf, CalendarCheck, Target, Settings } from 'lucide-react'
 import { PageShell } from '@/components/site/page-shell'
 import { JsonLd } from '@/components/site/json-ld'
 import { planners } from '@/lib/event-planners'
 import { createPageMetadata, getItemListSchema } from '@/lib/seo'
 
 const title = 'Free Event Planning Tools and Calculators'
-const description = 'Estimate ROI, booth costs, engagement and check-in staffing. Download a planning checklist or test photo delivery. No sign-up required.'
+const description = 'Estimate attendance, budgets, LED wall size, lead value and more. Download results as a CSV or use the planning checklist. No sign-up required.'
 const path = '/tools'
-const icons = [Calculator, Camera, Users, Ticket, ClipboardCheck, Timer]
+const icons = [Calculator, Camera, Users, Ticket, ClipboardCheck, Timer, Store, Wallet, Monitor, Ruler, Leaf, CalendarCheck, Target, Settings]
 export const metadata = createPageMetadata({title, description, path})
 
 export default function ToolsPage() {
@@ -23,7 +23,7 @@ export default function ToolsPage() {
         <p className="mt-5 max-w-2xl text-lg leading-relaxed opacity-80">{description}</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {planners.map((tool,i)=>{
-            const Icon = icons[i]
+            const Icon = icons[i] ?? Calculator
             return <Link key={tool.slug} href={path+'/'+tool.slug} className="group flex flex-col rounded-3xl border border-current/20 p-6 transition hover:border-[#d4af37] hover:shadow-lg">
               <div className="flex items-center justify-between"><Icon className="rounded-2xl bg-[#d4af37] p-3 text-black" size={52} aria-hidden/><ArrowUpRight aria-hidden className="motion-safe:transition-transform motion-safe:group-hover:rotate-45"/></div>
               <h2 className="mt-7 text-2xl font-semibold tracking-tight">{tool.short}</h2>

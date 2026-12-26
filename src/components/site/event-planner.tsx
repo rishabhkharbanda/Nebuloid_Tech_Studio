@@ -6,6 +6,69 @@ import { tasks } from '@/lib/event-planners'
 
 type Field = [string, number, number?, number?, boolean?]
 const fields: Record<string, Field[]> = {
+  'exhibition-stall-cost-calculator': [
+    ["Width (m)", 6, 0.01, 1000],
+    ["Depth (m)", 3, 0.01, 1000],
+    ["Space rate per m²", 200],
+    ["Build rate per m²", 300],
+    ["Power and venue services", 900],
+    ["Freight and handling", 450],
+  ],
+  'event-budget-calculator': [
+    ["Guests", 200, 1, 10000000, true],
+    ["Cost per guest", 40],
+    ["Venue", 5000],
+    ["Production", 3000],
+    ["Other fixed costs", 1000],
+    ["Reserve (%)", 10, 0, 100],
+  ],
+  'led-video-wall-calculator': [
+    ["Minimum width (m)", 4.8, 0.01, 100],
+    ["Minimum height (m)", 2.7, 0.01, 100],
+    ["Cabinet width (mm)", 500, 10, 5000, true],
+    ["Cabinet height (mm)", 500, 10, 5000, true],
+    ["Pixels across one cabinet", 192, 1, 20000, true],
+    ["Pixels down one cabinet", 192, 1, 20000, true],
+  ],
+  'exhibition-space-calculator': [
+    ["Demo stations", 3, 0, 10000, true],
+    ["Area per station (m²)", 4, 0, 10000],
+    ["Meeting area (m²)", 8],
+    ["Storage (m²)", 4],
+    ["Circulation share (%)", 25, 0, 99],
+    ["Booked area (m²)", 30],
+  ],
+  'event-carbon-footprint-calculator': [
+    ["Total return travel (passenger-km)", 2000],
+    ["Travel factor (kg CO₂e per passenger-km)", 0.1, 0, 100],
+    ["Electricity used (kWh)", 500],
+    ["Grid factor (kg CO₂e per kWh)", 0.4, 0, 100],
+  ],
+  'event-attendance-calculator': [
+    ["Registrations", 500, 0, 10000000, true],
+    ["Cancellations", 20, 0, 10000000, true],
+    ["Expected no-shows (%)", 15, 0, 100],
+    ["Walk-ins", 12, 0, 10000000, true],
+    ["Confirmed guest limit", 450, 1, 10000000, true],
+  ],
+  'trade-show-lead-value-calculator': [
+    ["Unique leads", 200, 1, 10000000, true],
+    ["Qualified leads (%)", 25, 0, 100],
+    ["Close rate among qualified leads (%)", 20, 0, 100],
+    ["Average deal revenue", 3000],
+    ["Gross margin (%)", 40, 0, 100],
+    ["Total show cost", 8000],
+  ],
+  'event-technology-cost-calculator': [
+    ["Software and setup", 1500],
+    ["Equipment per day", 600],
+    ["Rental days", 3, 0, 365, true],
+    ["Crew per day", 350],
+    ["Staffed days", 2, 0, 365, true],
+    ["Attendee licences", 250, 0, 10000000, true],
+    ["Cost per licence", 2],
+  ],
+
   'event-roi-calculator': [
     ['Total event cost', 10000, 0.01], ['Attributed sales', 30000], ['Gross margin (%)', 40, 0, 100],
   ],
@@ -70,9 +133,12 @@ function Calculator({ slug }: { slug: string }) {
   const defaults = schema.map(field => String(field[1]))
   const [values, setValues] = useState(defaults)
   const [currency, setCurrency] = useState('USD')
-  const financial = slug === 'event-roi-calculator' || slug === 'ai-photo-booth-cost-calculator'
+  const financial = slug === 'event-roi-calculator' || [
+    'ai-photo-booth-cost-calculator', 'exhibition-stall-cost-calculator', 'event-budget-calculator',
+    'trade-show-lead-value-calculator', 'event-technology-cost-calculator',
+  ].includes(slug)
   const cash = (n: number) => currency + ' ' + format.format(n)
-  const [a,b,c,d,e,f] = values.map(Number)
+  const [a,b,c,d,e,f,g] = values.map(Number)
   const invalid = schema.findIndex(([, , min = 0, max = 1000000000, integer], i) => {
     const n = Number(values[i])
     return !values[i].trim() || !Number.isFinite(n) || n < min || n > max || (integer && !Number.isInteger(n))
@@ -91,6 +157,45 @@ function Calculator({ slug }: { slug: string }) {
   } else if (slug === 'exhibition-booth-engagement-calculator') {
     if (b > a || c > b) error = 'Participants cannot exceed visitors, and requests cannot exceed participants.'
     else rows = [['Engagement', percent(b/a)], ['Follow-up among participants', b ? percent(c/b) : 'No participants'], ['Visitors requesting follow-up', percent(c/a)]]
+  } else if (slug === 'exhibition-stall-cost-calculator') {
+    const area = a*b
+    const total = area*(c+d)+e+f
+    rows = [['Estimate before tax', cash(total)], ['Footprint', format.format(area)+' m²'], ['Cost per m²', cash(total/area)]]
+  } else if (slug === 'event-budget-calculator') {
+    const subtotal = a*b+c+d+e
+    const reserve = subtotal*f/100
+    rows = [['Budget with reserve', cash(subtotal+reserve)], ['Subtotal', cash(subtotal)], ['Reserve', cash(reserve)], ['Cost per guest', cash((subtotal+reserve)/a)]]
+  } else if (slug === 'led-video-wall-calculator') {
+    const across = Math.ceil(Number((1000*a/c).toFixed(10)))
+    const down = Math.ceil(Number((1000*b/d).toFixed(10)))
+    rows = [['LED cabinets', format.format(across*down)], ['Columns × rows', across+' × '+down],
+      ['Assembled width × height', (across*c/1000)+' × '+(down*d/1000)+' m'],
+      ['Content canvas (pixels)', (across*e)+' × '+(down*f)]]
+  } else if (slug === 'exhibition-space-calculator') {
+    const area = (a*b+c+d)*100/(100-e)
+    const delta = Number((area-f).toFixed(8))
+    const sqm = (n: number) => format.format(n)+' m²'
+    rows = [['Required floor area', sqm(area)], ['Circulation allowance', sqm(area*e/100)],
+      [delta>0?'Extra space needed':'Space remaining', sqm(Math.abs(delta))]]
+  } else if (slug === 'event-carbon-footprint-calculator') {
+    const kg = (n: number) => format.format(n)+' kg CO₂e'
+    rows = [['Travel and electricity only', kg(a*b+c*d)], ['Travel', kg(a*b)], ['Electricity', kg(c*d)]]
+  } else if (slug === 'event-attendance-calculator') {
+    if (b>a) error = 'Cancellations cannot exceed registrations.'
+    else {
+      const registered = Math.ceil(Number(((a-b)*(100-c)/100).toFixed(7)))
+      const total = registered+d
+      rows = [['Expected attendance', format.format(total)], ['Registered guests expected', format.format(registered)],
+        [total>e?'Over confirmed limit':'Places remaining', format.format(Math.abs(total-e))]]
+    }
+  } else if (slug === 'trade-show-lead-value-calculator') {
+    const winRate = b*c/10000
+    const value = winRate*d*e/100
+    rows = [['Expected gross profit per lead', cash(value)], ['Cost per lead', cash(f/a)],
+      ['Expected deals', format.format(a*winRate)], ['Expected profit after show costs', cash(a*value-f)]]
+  } else if (slug === 'event-technology-cost-calculator') {
+    const total = a+b*c+d*e+f*g
+    rows = [['Technology estimate', cash(total)], ['Equipment and crew', cash(b*c+d*e)], ['Licences', cash(f*g)], ['One extra staffed rental day', cash(b+d)]]
   } else {
     const desks = Math.ceil(a*c*100/(b*60*d))
     rows = [['Staff required', String(desks+e)], ['Staffed check-in desks', String(desks)], ['Additional help staff', String(e)]]
@@ -99,7 +204,7 @@ function Calculator({ slug }: { slug: string }) {
     <>
       <div className="grid items-start gap-7 lg:grid-cols-[3fr_2fr]">
         <div className="min-w-0">
-          <p className="mb-5 text-sm opacity-80">Replace the example values with your own.{financial && ' Currency changes the label only. These figures are not a quote.'}</p>
+          <p className="mb-5 text-sm opacity-80">Replace the example values with your own.{slug === 'event-carbon-footprint-calculator' && ' The factors shown are hypothetical. Enter verified factors for your region and travel mode.'}{financial && ' Currency changes the label only. These figures are not a quote.'}</p>
           <div className="grid gap-5 sm:grid-cols-2">
             {financial && <label className="text-sm font-medium sm:col-span-2">Currency
               <select className={input} value={currency} onChange={ev=>setCurrency(ev.target.value)}>
@@ -117,7 +222,7 @@ function Calculator({ slug }: { slug: string }) {
         </div>
         <Results rows={rows} error={error}/>
       </div>
-      <Actions slug={slug} reset={()=>setValues(defaults)} data={error?[]:[
+      <Actions slug={slug} reset={()=>{setValues(defaults); setCurrency('USD')}} data={error?[]:[
         ['Input','Value'], ...(financial?[['Currency',currency]]:[]), ...schema.map(([label],i)=>[label,values[i]]), ['Result','Value'], ...rows,
       ]}/>
     </>
